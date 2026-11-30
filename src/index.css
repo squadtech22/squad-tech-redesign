@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Navbar mega menu: sub-service list swaps in with a short slide/fade */
+@keyframes megaPaneIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.mega-pane-in { animation: megaPaneIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mega-pane-in > *,
+.mega-item-in { animation: megaPaneIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mega-pane-in, .mega-pane-in > *, .mega-item-in { animation: none; }
+}
+
 @layer base {
 
   *,

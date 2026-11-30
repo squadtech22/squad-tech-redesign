@@ -1,4 +1,5 @@
 import { services } from '../src/data/services'
+import { serviceMenu } from '../src/data/serviceMenu'
 import { projects } from '../src/data/portfolio'
 import { posts } from '../src/data/blog'
 import { authors } from '../src/data/authors'
@@ -44,6 +45,12 @@ export default function sitemap() {
       url: `${SITE_URL}${route}`,
       priority,
       changeFrequency: route === '' ? 'weekly' : 'monthly',
+      lastModified: now,
+    })),
+    ...serviceMenu.map((c) => ({
+      url: `${SITE_URL}/services/${c.slug}`,
+      priority: 0.9,
+      changeFrequency: 'monthly',
       lastModified: now,
     })),
     ...services.map((s) => ({

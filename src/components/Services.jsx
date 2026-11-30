@@ -3,8 +3,10 @@
 import { memo } from 'react'
 import Link from 'next/link'
 import { FiArrowUpRight } from 'react-icons/fi'
-import { services } from '../data/services'
+import { serviceMenu } from '../data/serviceMenu'
 import useScrollReveal from '../hooks/useScrollReveal'
+
+const rgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 
 export default function Services() {
   const { ref, visible } = useScrollReveal()
@@ -30,8 +32,8 @@ export default function Services() {
 
         {/* Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-          {services.map((service, i) => (
-            <ServiceCard key={i} service={service} index={i} />
+          {serviceMenu.map((category, i) => (
+            <ServiceCard key={category.title} category={category} index={i} />
           ))}
         </div>
 
@@ -45,72 +47,68 @@ export default function Services() {
   )
 }
 
-const ServiceCard = memo(function ServiceCard({ service, index }) {
+const ServiceCard = memo(function ServiceCard({ category, index }) {
   const { ref, visible } = useScrollReveal()
+  const c = rgb(category.accentColor)
+  const Icon = category.icon
 
   return (
     <Link
-      href={`/services/${service.slug}`}
+      href={category.href}
       ref={ref}
-      className={`group card cursor-pointer relative overflow-hidden transition-all duration-700 block ${
+      className={`group card cursor-pointer relative overflow-hidden transition-all duration-700 flex flex-col ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
       style={{
         transitionDelay: `${index * 70}ms`,
-        borderColor: `rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.25)`,
-        boxShadow: `0 0 18px rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.12)`,
+        borderColor: `rgba(${c},0.25)`,
+        boxShadow: `0 0 18px rgba(${c},0.12)`,
       }}
-      onMouseEnter={e => {
-        e.currentTarget.style.boxShadow = `0 0 32px rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.28)`
-        e.currentTarget.style.borderColor = `rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.5)`
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow = `0 0 32px rgba(${c},0.28)`
+        e.currentTarget.style.borderColor = `rgba(${c},0.5)`
         e.currentTarget.style.transform = 'translateY(-6px) scale(1.01)'
       }}
-      onMouseLeave={e => {
-        e.currentTarget.style.boxShadow = `0 0 18px rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.12)`
-        e.currentTarget.style.borderColor = `rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'},0.25)`
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = `0 0 18px rgba(${c},0.12)`
+        e.currentTarget.style.borderColor = `rgba(${c},0.25)`
         e.currentTarget.style.transform = 'translateY(0) scale(1)'
       }}
     >
       {/* Hover top glow */}
       <div
         className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: `linear-gradient(90deg, transparent, ${service.accentColor}, transparent)` }}
+        style={{ background: `linear-gradient(90deg, transparent, ${category.accentColor}, transparent)` }}
       />
 
       {/* Icon */}
       <div
-        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-        style={{
-          background: `rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'}, 0.12)`,
-          border: `1px solid rgba(${service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'}, 0.2)`,
-        }}
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110"
+        style={{ background: `rgba(${c}, 0.12)`, border: `1px solid rgba(${c}, 0.2)` }}
       >
-        <service.icon className="w-5 h-5" style={{ color: service.accentColor }} />
+        <Icon className="w-5 h-5" style={{ color: category.accentColor }} />
       </div>
 
       {/* Title + arrow */}
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-white font-semibold text-base">{service.title}</h3>
+        <h3 className="text-white font-semibold text-lg">{category.title}</h3>
         <FiArrowUpRight
-          className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300 flex-shrink-0"
-          style={{ color: service.accentColor }}
+          className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 flex-shrink-0"
+          style={{ color: category.accentColor }}
         />
       </div>
 
-      <p className="text-white/50 text-sm leading-relaxed mb-5">{service.description}</p>
+      <p className="text-white/50 text-sm leading-relaxed mb-5">{category.description}</p>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-1.5">
-        {service.tags.map((tag) => (
-          <span
-            key={tag}
-            className="px-2.5 py-1 rounded-full text-xs font-medium border border-white/10 text-white/40"
-            style={{ background: 'rgba(255,255,255,0.03)' }}
-          >
-            {tag}
-          </span>
+      {/* Sub-services */}
+      <ul className="mt-auto pt-4 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+        {category.items.map((item) => (
+          <li key={item.label} className="flex items-center gap-2 text-xs text-white/60">
+            <span className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: category.accentColor }} />
+            {item.label}
+          </li>
         ))}
-      </div>
+      </ul>
     </Link>
   )
 })

@@ -3,7 +3,7 @@
 import { memo } from 'react'
 import Link from 'next/link'
 import { FiArrowUpRight, FiCheckCircle } from 'react-icons/fi'
-import { services } from '../data/services'
+import { serviceMenu } from '../data/serviceMenu'
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
@@ -58,8 +58,8 @@ export default function ServicesPage() {
       <section className="pb-24">
         <div className="w-full max-w-[78rem] mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map((service, i) => (
-              <ServiceCard key={i} service={service} index={i} />
+            {serviceMenu.map((category, i) => (
+              <ServiceCard key={category.slug} category={category} index={i} />
             ))}
           </div>
         </div>
@@ -90,9 +90,10 @@ export default function ServicesPage() {
   )
 }
 
-const ServiceCard = memo(function ServiceCard({ service, index }) {
+const ServiceCard = memo(function ServiceCard({ category, index }) {
   const { ref, visible } = useScrollReveal()
-  const rgb = service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'
+  const rgb = category.accentColor === '#e73103' ? '231,49,3' : '245,142,30'
+  const Icon = category.icon
 
   return (
     <div
@@ -103,36 +104,37 @@ const ServiceCard = memo(function ServiceCard({ service, index }) {
     >
       <div
         className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: `linear-gradient(90deg, transparent, ${service.accentColor}, transparent)` }}
+        style={{ background: `linear-gradient(90deg, transparent, ${category.accentColor}, transparent)` }}
       />
 
       <div
         className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
         style={{ background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.2)` }}
       >
-        <service.icon className="w-5 h-5" style={{ color: service.accentColor }} />
+        <Icon className="w-5 h-5" style={{ color: category.accentColor }} />
       </div>
 
-      <h3 className="text-white font-semibold text-lg mb-2">{service.title}</h3>
-      <p className="text-white/40 text-sm leading-relaxed mb-3">{service.tagline}</p>
-      <p className="text-white/50 text-sm leading-relaxed mb-6 flex-1">{service.description}</p>
+      <h3 className="text-white font-semibold text-lg mb-2">{category.title}</h3>
+      <p className="text-white/40 text-sm leading-relaxed mb-3">{category.tagline}</p>
+      <p className="text-white/50 text-sm leading-relaxed mb-6 flex-1">{category.description}</p>
 
       <div className="flex flex-wrap gap-1.5 mb-6">
-        {service.tags.map((tag) => (
-          <span
-            key={tag}
-            className="px-2.5 py-1 rounded-full text-xs font-medium border border-white/10 text-white/40"
+        {category.items.map((item) => (
+          <Link
+            key={item.id}
+            href={item.href}
+            className="px-2.5 py-1 rounded-full text-xs font-medium border border-white/10 text-white/50 hover:text-white hover:border-white/25 transition-colors"
             style={{ background: 'rgba(255,255,255,0.03)' }}
           >
-            {tag}
-          </span>
+            {item.label}
+          </Link>
         ))}
       </div>
 
       <Link
-        href={`/services/${service.slug}`}
+        href={category.href}
         className="inline-flex items-center gap-2 text-sm font-semibold group/link"
-        style={{ color: service.accentColor }}
+        style={{ color: category.accentColor }}
       >
         Learn More
         <FiArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-200" />
