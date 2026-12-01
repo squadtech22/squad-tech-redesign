@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { FiArrowRight, FiClock, FiCalendar, FiSearch, FiX, FiChevronRight, FiFeather } from 'react-icons/fi'
 import { posts as staticPosts } from '../data/blog'
 import { resolveAuthor, writersList } from '../data/authors'
+import AuthorAvatar from '../components/AuthorAvatar'
 import NewsletterCTA from '../components/NewsletterCTA'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
@@ -348,14 +349,10 @@ function WriterSidebar() {
           {/* Contributors */}
           <div className="flex items-center gap-3 mb-6 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
             <div className="flex items-center">
-              {writersList.filter((w) => !w.isTeam).map((w, i) => (
-                <div
-                  key={w.slug}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-[10px] border-2"
-                  style={{ background: w.gradient, borderColor: '#0a0a0a', marginLeft: i === 0 ? 0 : '-8px' }}
-                >
-                  {w.initials}
-                </div>
+              {writersList.filter((w) => w.photo).map((w, i) => (
+                <span key={w.slug} className="rounded-full border-2 border-[#0a0a0a]" style={{ marginLeft: i === 0 ? 0 : '-8px' }}>
+                  <AuthorAvatar author={w} size={30} />
+                </span>
               ))}
             </div>
             <p className="text-white/35 text-xs">Writers already publishing here</p>
@@ -389,14 +386,10 @@ function WriteForUsBanner() {
     >
       {/* Writer avatars */}
       <div className="flex items-center flex-shrink-0">
-        {writersList.filter((w) => !w.isTeam).map((w, i) => (
-          <div
-            key={w.slug}
-            className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs border-2"
-            style={{ background: w.gradient, borderColor: '#0a0a0a', marginLeft: i === 0 ? 0 : '-10px' }}
-          >
-            {w.initials}
-          </div>
+        {writersList.filter((w) => w.photo).map((w, i) => (
+          <span key={w.slug} className="rounded-full border-2 border-[#0a0a0a]" style={{ marginLeft: i === 0 ? 0 : '-10px' }}>
+            <AuthorAvatar author={w} size={38} />
+          </span>
         ))}
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center border-2"
@@ -493,12 +486,7 @@ const FeaturedPost = memo(function FeaturedPost({ post }) {
         </div>
         {post.author && (
           <div className="flex items-center gap-2.5 mb-5">
-            <div
-              className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-[10px] flex-shrink-0"
-              style={{ background: post.author.gradient }}
-            >
-              {post.author.initials}
-            </div>
+            <AuthorAvatar author={post.author} size={28} />
             <span className="text-white/50 text-xs font-medium">By {post.author.name}</span>
           </div>
         )}
@@ -560,12 +548,7 @@ const BlogCard = memo(function BlogCard({ post, index }) {
         <div className="flex items-center justify-between mt-6 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
           {post.author && (
             <span className="flex items-center gap-2 min-w-0">
-              <span
-                className="w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-[9px] flex-shrink-0"
-                style={{ background: post.author.gradient }}
-              >
-                {post.author.initials}
-              </span>
+              <AuthorAvatar author={post.author} size={24} />
               <span className="text-white/40 text-xs truncate">{post.author.name}</span>
             </span>
           )}

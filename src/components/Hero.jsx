@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { FiArrowRight, FiCalendar, FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { HiCheckCircle } from 'react-icons/hi2'
 import { companyStats, heroStats } from '../data/stats'
+import Link from 'next/link'
+import { serviceMenu } from '../data/serviceMenu'
 
 const proofChips = [
   'No upfront payment',
@@ -88,8 +90,8 @@ export default function Hero() {
 
             {/* Copy */}
             <p className="section-copy mb-8 max-w-xl">
-              Squad Tech Solution is a full-service digital marketing agency delivering social media marketing,
-              SEO & Google Ads, custom web development, and brand identity — you see the work before you pay.
+              Squad Tech Solution is a full-service digital agency delivering software & app development,
+              marketing, website design, AI optimization and brand development — you see the work before you pay.
             </p>
 
             {/* CTAs */}
@@ -123,14 +125,15 @@ export default function Hero() {
 
             {/* Service chips */}
             <div className="flex flex-wrap gap-2 mb-6">
-              {['Social Media Marketing', 'SEO & Google Ads', 'Web Development', 'Brand Identity', 'Media Production'].map((s) => (
-                <span
-                  key={s}
-                  className="px-3 py-1 rounded-full text-xs font-medium text-white/40 border border-white/08"
+              {serviceMenu.map((s) => (
+                <Link
+                  key={s.slug}
+                  href={s.href}
+                  className="px-3 py-1 rounded-full text-xs font-medium text-white/50 border border-white/10 hover:text-white hover:border-[#f58e1e]/60 hover:bg-white/[0.05] transition-all duration-200"
                   style={{ background: 'rgba(255,255,255,0.02)' }}
                 >
-                  {s}
-                </span>
+                  {s.title}
+                </Link>
               ))}
             </div>
 

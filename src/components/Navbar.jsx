@@ -10,7 +10,6 @@ import { FiMenu, FiX, FiChevronDown, FiChevronRight, FiArrowRight, FiArrowUpRigh
 const rgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 
 const navLinks = [
-  { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', dropdown: 'services', mega: serviceMenu, headerLabel: 'All Services', headerHref: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Pricing', href: '/pricing' },
@@ -66,7 +65,7 @@ export default function Navbar() {
     >
       <nav ref={navRef} className="relative w-full max-w-[78rem] mx-auto px-4 flex items-center justify-between py-4">
         {/* Logo */}
-        <Link href="/" className="flex-shrink-0">
+        <Link href="/" className="flex-shrink-0" aria-label="Squad Tech Solution home">
           <img
             src="/images/logo.avif"
             alt="Squadtech Solution"
@@ -282,7 +281,7 @@ export default function Navbar() {
                         ))}
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-3 px-8 py-3 border-t border-white/5 bg-white/[0.02]">
-                        <Link href="/reviews#reviews" onClick={() => setOpenDropdown(null)} className="group/tp flex items-center gap-2 text-xs text-white/50 hover:text-white transition-colors">
+                        <Link href="/reviews" onClick={() => setOpenDropdown(null)} className="group/tp flex items-center gap-2 text-xs text-white/50 hover:text-white transition-colors">
                           <span className="flex gap-0.5" aria-hidden="true">
                             {[...Array(5)].map((_, i) => (
                               <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#00B67A">

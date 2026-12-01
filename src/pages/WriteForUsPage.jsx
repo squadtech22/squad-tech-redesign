@@ -6,7 +6,8 @@ import {
   FiArrowRight, FiFeather, FiGlobe, FiLayout, FiLinkedin,
   FiCheckCircle, FiEdit3, FiRefreshCw, FiAward, FiChevronRight,
 } from 'react-icons/fi'
-import { writersList } from '../data/authors'
+import { writersList, authorUrl } from '../data/authors'
+import AuthorAvatar from '../components/AuthorAvatar'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
 
@@ -182,7 +183,7 @@ export default function WriteForUsPage() {
             copy="Every contributor page is a real, live portfolio — designed by our team, updated with every byline."
           />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            {writersList.filter((w) => !w.isTeam).map((writer, i) => (
+            {writersList.filter((w) => w.photo).map((writer, i) => (
               <WriterPreviewCard key={writer.slug} writer={writer} index={i} />
             ))}
             {/* Your page here */}
@@ -295,18 +296,13 @@ const WriterPreviewCard = memo(function WriterPreviewCard({ writer, index }) {
   const { ref, visible } = useScrollReveal()
   return (
     <Link
-      href={`/writers/${writer.slug}`}
+      href={authorUrl(writer)}
       ref={ref}
       className={`group card transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${index * 70}ms` }}
     >
       <div className="flex items-center gap-4 mb-5">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
-          style={{ background: writer.gradient }}
-        >
-          {writer.initials}
-        </div>
+        <AuthorAvatar author={writer} size={56} />
         <div>
           <h4 className="text-white font-semibold text-sm">{writer.name}</h4>
           <p className="text-white/40 text-xs mt-0.5">{writer.role}</p>

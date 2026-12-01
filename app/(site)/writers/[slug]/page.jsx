@@ -3,7 +3,10 @@ import { authors } from '../../../../src/data/authors'
 import WriterPage from '../../../../src/pages/WriterPage'
 
 export function generateStaticParams() {
-  return Object.keys(authors).map((slug) => ({ slug }))
+  // Team members are served from /team/:slug, so only pre-build other writers
+  return Object.values(authors)
+    .filter((a) => !a.profileUrl?.startsWith('/team/'))
+    .map((a) => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({ params }) {
@@ -20,5 +23,7 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params
   if (!authors[slug]) redirect('/writers')
+  // Team members' profile lives on their team page
+  if (authors[slug].profileUrl?.startsWith('/team/')) redirect(authors[slug].profileUrl)
   return <WriterPage />
 }

@@ -10,6 +10,16 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/blogs': ['./src/data/blog-cms.json'],
   },
+  // Team members' writer pages moved to their team profile (src/data/team.js)
+  async redirects() {
+    return [
+      {
+        source: '/writers/:slug(alex-hales|jessica-jones|keith-grant|jaspher-james)',
+        destination: '/team/:slug',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

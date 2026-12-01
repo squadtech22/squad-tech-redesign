@@ -38,7 +38,7 @@ export default function SubServicePage({ categorySlug, id }) {
   if (!category || !item || !detail) return null
 
   const related = services.find((s) => s.slug === category.related)
-  const quoteHref = `/start?service=${encodeURIComponent(related?.title || '')}`
+  const quoteHref = `/start?service=${encodeURIComponent(category.title)}`
   const siblings = category.items.filter((i) => i.id !== id)
   const rgb = toRgb(category.accentColor)
   const accent = category.accentColor

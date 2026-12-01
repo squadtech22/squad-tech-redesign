@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'What services does Squad Tech Solution offer?',
-    a: 'We offer six core services: Social Media Marketing, SEO & PPC, Brand Identity, Media Production, Web Development, and Dedicated Remote Staff. Retainers run month-to-month, and web projects start with a free homepage concept.',
+    a: 'We offer six core services: Software Development, Marketing, Website Design, AI Optimization, Brand Development, and Dedicated Teams. Marketing retainers run month-to-month, and website projects start with a free homepage concept.',
   },
   {
     q: 'Am I locked into a long-term contract?',

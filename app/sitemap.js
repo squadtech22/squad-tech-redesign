@@ -24,6 +24,7 @@ const staticRoutes = [
   ['/write-for-us', 0.5],
   ['/faq', 0.6],
   ['/reviews', 0.6],
+  ['/success-stories', 0.6],
   ['/careers', 0.5],
   ['/contact', 0.8],
   ['/start', 0.7],
@@ -81,8 +82,8 @@ export default function sitemap() {
       changeFrequency: 'yearly',
       lastModified: postDate(p),
     })),
-    ...Object.keys(authors).map((slug) => ({
-      url: `${SITE_URL}/writers/${slug}`,
+    ...Object.values(authors).map((a) => ({
+      url: `${SITE_URL}${a.profileUrl || `/writers/${a.slug}`}`,
       priority: 0.4,
       changeFrequency: 'monthly',
       lastModified: now,

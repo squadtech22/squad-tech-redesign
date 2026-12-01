@@ -1,8 +1,8 @@
 import ServicesPage from '../../../src/pages/ServicesPage'
 
 export const metadata = {
-  title: "Digital Marketing Services",
-  description: "Six battle-tested digital marketing services — see the work before you commit: social media, SEO & PPC, brand identity, media production, web development, and dedicated remote staff.",
+  title: "Our Services",
+  description: "Six battle-tested services — see the work before you commit: software & app development, marketing, website design, AI optimization, brand development, and dedicated teams.",
   alternates: { canonical: '/services' },
 }
 

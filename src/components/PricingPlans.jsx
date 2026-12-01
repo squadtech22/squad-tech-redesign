@@ -6,7 +6,7 @@ import { FiCheckCircle, FiArrowRight } from 'react-icons/fi'
 import { pricingPlans, YEARLY_DISCOUNT, yearlyPerMonth } from '../data/pricingPlans'
 import useScrollReveal from '../hooks/useScrollReveal'
 
-const MARKETING_SERVICE = 'DIGITAL MARKETING (SEO, SMO, PPC)'
+const MARKETING_SERVICE = 'Marketing'
 
 export default function PricingPlans({ eyebrow = 'Pricing', className = '' }) {
   const [yearly, setYearly] = useState(false)

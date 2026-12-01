@@ -6,6 +6,7 @@ import { FiSend, FiMapPin, FiPhone, FiMail, FiCalendar, FiArrowRight } from 'rea
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import { serviceMenu } from '../data/serviceMenu'
 
 const info = [
   { icon: FiMapPin, label: 'Address', value: '971 US Highway Suite 202N, Branchburg, NJ 08876, United States', href: null },
@@ -211,13 +212,10 @@ function ContactForm() {
               style={{ background: 'rgba(10,10,10,0.95)' }}
             >
               <option value="">Select a service...</option>
-              <option>Social Media Marketing</option>
-              <option>SEO &amp; PPC</option>
-              <option>Brand Identity</option>
-              <option>Media Production</option>
-              <option>Web Development</option>
-              <option>Dedicated Remote Staff</option>
-              <option>Not sure — let's discuss</option>
+              {serviceMenu.map((s) => (
+                <option key={s.slug}>{s.title}</option>
+              ))}
+              <option>Not sure — let&apos;s discuss</option>
             </select>
           </div>
           <div>

@@ -4,7 +4,8 @@ import { memo, useMemo } from 'react'
 import Link from 'next/link'
 import { FiArrowRight, FiFeather, FiMapPin } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
-import { writersList } from '../data/authors'
+import { writersList, authorUrl } from '../data/authors'
+import AuthorAvatar from '../components/AuthorAvatar'
 import { posts } from '../data/blog'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
@@ -47,18 +48,13 @@ const WriterCard = memo(function WriterCard({ writer, count, index }) {
   const { ref, visible } = useScrollReveal()
   return (
     <Link
-      href={`/writers/${writer.slug}`}
+      href={authorUrl(writer)}
       ref={ref}
       className={`group card transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${(index % 3) * 80}ms` }}
     >
       <div className="flex items-center gap-4 mb-5">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
-          style={{ background: writer.gradient }}
-        >
-          {writer.initials}
-        </div>
+        <AuthorAvatar author={writer} size={56} />
         <div className="min-w-0">
           <h3 className="text-white font-semibold text-sm">{writer.name}</h3>
           <p className="text-white/40 text-xs mt-0.5 truncate">{writer.role}</p>

@@ -53,7 +53,7 @@ export default function AboutPage() {
         eyebrow="About Us"
         title="The Digital Marketing Agency That"
         titleAccent="Out-Works Everyone"
-        subtitle="Squad Tech Solution is a full-service digital marketing agency specialising in social media marketing, SEO & PPC, custom web development, brand identity design, and media production — built on a simple promise: you see the work before you pay."
+        subtitle="Squad Tech Solution is a full-service digital agency specialising in software & app development, marketing, website design, AI optimization and brand development — built on a simple promise: you see the work before you pay."
         breadcrumbs={[{ label: 'About' }]}
       />
 
@@ -83,8 +83,8 @@ export default function AboutPage() {
               </p>
               <p className="text-white/60 leading-relaxed">
                 Today, we serve ambitious brands across the US, UK, Germany, and beyond — from early-stage
-                startups to scaling companies — with a team of 30+ specialists across social media marketing,
-                SEO & paid search, web development, brand identity design, and media production.
+                startups to scaling companies — with a team of 30+ specialists across software & app
+                development, marketing, website design, AI optimization, and brand development.
               </p>
             </div>
 

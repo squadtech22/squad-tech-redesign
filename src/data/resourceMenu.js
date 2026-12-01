@@ -9,8 +9,8 @@ export const resourceGroups = [
     title: 'Highlights',
     color: '#e73103',
     items: [
-      { label: 'Reviews', desc: 'Real 5-star reviews from our clients', href: '/reviews#reviews', icon: FiStar },
-      { label: 'Success Stories', desc: 'The work behind the results', href: '/reviews#success-stories', icon: FiAward },
+      { label: 'Client Reviews', desc: 'Real 5-star reviews from our clients', href: '/reviews', icon: FiStar },
+      { label: 'Success Stories', desc: 'The work behind the results', href: '/success-stories', icon: FiAward },
     ],
   },
   {
@@ -43,6 +43,6 @@ export const resourceGroups = [
 ]
 
 export const resourcePaths = [
-  '/reviews', '/blogs', '/careers', '/resources', '/themes', '/write-for-us',
+  '/reviews', '/success-stories', '/blogs', '/careers', '/resources', '/themes', '/write-for-us',
   '/writers', '/faq', '/guarantee', '/partners',
 ]

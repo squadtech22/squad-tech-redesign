@@ -60,7 +60,7 @@ export default function ServiceCategoryPage({ slug }) {
                   Get Started Free <FiArrowRight className="w-4 h-4" />
                 </a>
                 <Link
-                  href={hasLanding ? `/lp/${category.related}` : `/start?service=${encodeURIComponent(related?.title || '')}`}
+                  href={hasLanding ? `/lp/${category.related}` : `/start?service=${encodeURIComponent(category.title)}`}
                   className="btn-secondary px-6 py-3 text-sm"
                 >
                   {hasLanding ? 'View Packages & Pricing' : 'Discuss Your Project'}

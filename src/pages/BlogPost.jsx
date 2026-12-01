@@ -6,7 +6,8 @@ import Image from 'next/image'
 import { useParams, redirect } from 'next/navigation'
 import { FiArrowRight, FiClock, FiCalendar, FiArrowLeft } from 'react-icons/fi'
 import { posts as staticPosts, resolvePostResources } from '../data/blog'
-import { resolveAuthor } from '../data/authors'
+import { resolveAuthor, authorUrl } from '../data/authors'
+import AuthorAvatar from '../components/AuthorAvatar'
 import { resources as allResources } from '../data/resources'
 import { FiDownload } from 'react-icons/fi'
 import NewsletterCTA from '../components/NewsletterCTA'
@@ -87,13 +88,8 @@ export default function BlogPost() {
 
           {/* Byline */}
           {post.author && (
-            <Link href={`/writers/${post.author.slug}`} className="group inline-flex items-center gap-3">
-              <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
-                style={{ background: post.author.gradient }}
-              >
-                {post.author.initials}
-              </div>
+            <Link href={authorUrl(post.author)} className="group inline-flex items-center gap-3">
+              <AuthorAvatar author={post.author} size={40} />
               <div>
                 <p className="text-white text-sm font-semibold group-hover:text-white/80 transition-colors">
                   {post.author.name}
@@ -206,22 +202,17 @@ export default function BlogPost() {
               style={{ background: 'rgba(255,255,255,0.04)' }}
             >
               <div className="flex items-start gap-5 flex-wrap sm:flex-nowrap">
-                <div
-                  className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl"
-                  style={{ background: post.author.gradient }}
-                >
-                  {post.author.initials}
-                </div>
+                <AuthorAvatar author={post.author} size={56} />
                 <div className="flex-1 min-w-0">
                   <p className="text-white/30 text-xs uppercase tracking-widest mb-1">Written by</p>
                   <p className="text-white font-semibold text-sm">{post.author.name}</p>
                   <p className="text-white/40 text-xs mt-1.5 leading-relaxed">{post.author.bio}</p>
                 </div>
                 <Link
-                  href={`/writers/${post.author.slug}`}
+                  href={authorUrl(post.author)}
                   className="btn-secondary px-4 py-2 text-xs flex-shrink-0 self-center"
                 >
-                  View Portfolio <FiArrowRight className="w-3.5 h-3.5" />
+                  {post.author.profileUrl?.startsWith('/team/') ? 'View Profile' : 'View Portfolio'} <FiArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>

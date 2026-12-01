@@ -3,12 +3,20 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { services as serviceCatalog } from '../data/services'
+import { serviceMenu } from '../data/serviceMenu'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { FiArrowRight, FiCheck, FiPhone, FiMail, FiStar } from 'react-icons/fi'
 import { HiCheckCircle } from 'react-icons/hi2'
 import Footer from '../components/Footer'
 
-const services = serviceCatalog.map((service) => service.title)
+// Dropdown options: the current service categories
+const services = serviceMenu.map((c) => c.title)
+
+// Older links pass the original service titles (?service=WEBSITE DESIGN & DEVELOPMENT);
+// map them to the category that replaced them so the form still pre-fills.
+const legacyServiceTitle = Object.fromEntries(
+  serviceCatalog.map((s) => [s.title, serviceMenu.find((c) => c.related === s.slug)?.title]).filter(([, t]) => t),
+)
 
 const proofPoints = [
   'Zero upfront cost — we work before you pay',
@@ -44,7 +52,8 @@ export default function StartPage() {
 
   // Prefill when arriving from the Theme Directory (/start?theme=<name>)
   useEffect(() => {
-    const requestedService = searchParams.get('service')
+    const rawService = searchParams.get('service')
+    const requestedService = legacyServiceTitle[rawService] || rawService
     if (services.includes(requestedService)) {
       setForm((f) => ({ ...f, service: requestedService }))
     }
@@ -57,7 +66,7 @@ export default function StartPage() {
     if (theme) {
       setForm((f) => ({
         ...f,
-        service: 'WEBSITE DESIGN & DEVELOPMENT',
+        service: 'Website Design',
         message: `I'm interested in having you set up, customise, and optimise the "${theme}" theme for my business.`,
       }))
     }

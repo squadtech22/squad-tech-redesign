@@ -53,7 +53,7 @@ export default function OpengraphImage() {
             lineHeight: 1.4,
           }}
         >
-          Social Media · SEO &amp; PPC · Web Development · Brand Identity
+          Software · Marketing · Website Design · AI · Branding
         </div>
         <div
           style={{

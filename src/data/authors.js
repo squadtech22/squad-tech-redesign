@@ -1,12 +1,31 @@
-// Writer / author registry for the blog + writer portfolio program.
-// Each contributor gets a portfolio page at /writers/:slug — the page every
-// writer links from their resume and LinkedIn.
+// Author registry for the blog.
 //
-// `template` picks one of the pre-built portfolio layouts ('spotlight' | 'editorial')
-// so design effort per writer stays near zero.
+// Team members (data/team.js) are authors too: their profile, with all their
+// articles, is the team page at /team/:slug. Other contributors (e.g. guest
+// writers from /write-for-us) get a portfolio page at /writers/:slug.
 //
-// NOTE: 'ayesha-khan' and 'daniel-reeves' are placeholder profiles — replace
-// with real contributors as writers join the program.
+// `template` picks a writer-page layout ('spotlight' | 'editorial').
+import { team } from './team'
+
+const teamAuthors = Object.fromEntries(
+  team.map((m) => [
+    m.slug,
+    {
+      slug: m.slug,
+      name: m.name,
+      role: m.role,
+      initials: m.initials,
+      photo: m.photo,
+      gradient: 'linear-gradient(135deg, #e73103, #f58e1e)',
+      bio: m.bio,
+      expertise: m.skills || [],
+      isTeam: true,
+      template: 'spotlight',
+      profileUrl: `/team/${m.slug}`,
+      links: {},
+    },
+  ]),
+)
 
 export const authors = {
   'squadtech-editorial': {
@@ -21,54 +40,26 @@ export const authors = {
     joined: 'February 2025',
     isTeam: true,
     template: 'spotlight',
+    profileUrl: '/writers/squadtech-editorial',
     links: {
       linkedin: 'https://www.linkedin.com/company/squadtechsolution',
     },
   },
-  'ayesha-khan': {
-    slug: 'ayesha-khan',
-    name: 'Ayesha Khan',
-    role: 'Contributing Writer — Social & Brand',
-    initials: 'AK',
-    gradient: 'linear-gradient(135deg, #e73103, #b0250a)',
-    bio: 'Freelance content strategist covering social media growth, brand storytelling, and creator economy trends. Writes actionable playbooks backed by campaign data.',
-    expertise: ['Social Media Marketing', 'Brand Strategy', 'Content Strategy'],
-    location: 'London, UK',
-    joined: 'April 2025',
-    isTeam: false,
-    template: 'spotlight',
-    links: {
-      linkedin: '#',
-    },
-  },
-  'daniel-reeves': {
-    slug: 'daniel-reeves',
-    name: 'Daniel Reeves',
-    role: 'Contributing Writer — Web & SEO',
-    initials: 'DR',
-    gradient: 'linear-gradient(135deg, #f58e1e, #c96a05)',
-    bio: 'Technical writer and SEO consultant. Covers conversion-focused web development, analytics, and search — with a bias for numbers over opinions.',
-    expertise: ['SEO & PPC', 'Web Development', 'Analytics & CRO'],
-    location: 'Austin, US',
-    joined: 'May 2025',
-    isTeam: false,
-    template: 'editorial',
-    links: {
-      linkedin: '#',
-    },
-  },
+  ...teamAuthors,
 }
 
 export const defaultAuthor = authors['squadtech-editorial']
 
-// Category → author assignment for existing posts. Individual posts can
-// override by carrying their own `authorSlug` field.
+// Blog category → the team member whose role covers it. A post can override
+// this with its own `authorSlug` field.
 export const categoryAuthors = {
-  'Social Media': 'ayesha-khan',
-  'Branding': 'ayesha-khan',
-  'Web Development': 'daniel-reeves',
-  'Web Design': 'daniel-reeves',
-  'SEO & PPC': 'daniel-reeves',
+  'Social Media': 'jessica-jones',
+  'SEO & PPC': 'jessica-jones',
+  'Branding': 'alex-hales',
+  'Strategy': 'alex-hales',
+  'Web Development': 'keith-grant',
+  'Web Design': 'keith-grant',
+  'Media Production': 'jaspher-james',
 }
 
 export function resolveAuthor(post) {
@@ -76,5 +67,7 @@ export function resolveAuthor(post) {
   const byCategory = categoryAuthors[post.category]
   return (byCategory && authors[byCategory]) || defaultAuthor
 }
+
+export const authorUrl = (author) => author?.profileUrl || `/writers/${author?.slug}`
 
 export const writersList = Object.values(authors)
