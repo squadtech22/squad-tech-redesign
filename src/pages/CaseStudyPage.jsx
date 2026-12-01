@@ -213,7 +213,7 @@ export default function CaseStudyPage() {
 
               <aside className="space-y-6">
                 <ProjectMeta project={project} study={study} />
-                {project.behanceUrl && (
+                {project.behanceUrl && project.behanceUrl !== 'null' && (
                   <a
                     href={project.behanceUrl}
                     target="_blank"
@@ -221,7 +221,7 @@ export default function CaseStudyPage() {
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-white/10 text-sm font-semibold text-white/60 hover:text-white hover:border-white/20 transition-all duration-200"
                     style={{ background: 'rgba(255,255,255,0.04)' }}
                   >
-                    View on Behance <FiExternalLink className="w-4 h-4" />
+                    {project.behanceUrl.includes('behance.net') ? 'View on Behance' : 'Visit Live Site'} <FiExternalLink className="w-4 h-4" />
                   </a>
                 )}
                 <CTASidebar rgb={rgb} />
@@ -235,14 +235,14 @@ export default function CaseStudyPage() {
             <div className="grid lg:grid-cols-2 gap-16">
               <div>
                 <p className="text-white/60 text-lg leading-relaxed mb-8">{project.description}</p>
-                {project.behanceUrl && (
+                {project.behanceUrl && project.behanceUrl !== 'null' && (
                   <a
                     href={project.behanceUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-primary px-6 py-3 inline-flex"
                   >
-                    View Full Project on Behance <FiExternalLink className="w-4 h-4" />
+                    {project.behanceUrl.includes('behance.net') ? 'View Full Project on Behance' : 'Visit the Live Site'} <FiExternalLink className="w-4 h-4" />
                   </a>
                 )}
               </div>

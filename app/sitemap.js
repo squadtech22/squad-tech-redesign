@@ -53,6 +53,16 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       lastModified: now,
     })),
+    ...serviceMenu.flatMap((c) =>
+      c.items
+        .filter((i) => i.hasPage)
+        .map((i) => ({
+          url: `${SITE_URL}${i.href}`,
+          priority: 0.8,
+          changeFrequency: 'monthly',
+          lastModified: now,
+        })),
+    ),
     ...services.map((s) => ({
       url: `${SITE_URL}/services/${s.slug}`,
       priority: 0.8,

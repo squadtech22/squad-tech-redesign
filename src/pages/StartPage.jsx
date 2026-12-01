@@ -48,6 +48,11 @@ export default function StartPage() {
     if (services.includes(requestedService)) {
       setForm((f) => ({ ...f, service: requestedService }))
     }
+    // Prefill from a pricing plan's "Get Started" (/start?plan=Growth Plan (yearly))
+    const plan = searchParams.get('plan')
+    if (plan) {
+      setForm((f) => ({ ...f, message: f.message || `I'm interested in the ${plan.slice(0, 80)}.` }))
+    }
     const theme = searchParams.get('theme')
     if (theme) {
       setForm((f) => ({

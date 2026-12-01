@@ -44,5 +44,5 @@ export const resourceGroups = [
 
 export const resourcePaths = [
   '/reviews', '/blogs', '/careers', '/resources', '/themes', '/write-for-us',
-  '/writers', '/faq', '/pricing', '/guarantee', '/partners',
+  '/writers', '/faq', '/guarantee', '/partners',
 ]

@@ -789,4 +789,175 @@ export const caseStudies = {
     },
     nextProject: 'dexsora-digital-presence',
   },
+
+  // ── Software & App Development / Website Design (added Dec 2026) ──────────
+  // Metrics below are product facts taken from each live site, not campaign
+  // results. Add real results (users, ratings, growth) when the client confirms them.
+
+  'minibro-ai-language-tutor': {
+    industry: 'EdTech / Language Learning',
+    service: 'Software & App Development',
+    overview:
+      'MiniBro is an AI language tutor that helps people practise speaking a new language through realistic, pressure-free conversations. We designed and built the app and its marketing site at minibro.ai.',
+    challenge:
+      'Most language apps teach vocabulary but never get learners speaking. MiniBro needed a product where people could hold real conversations with an AI partner, at their own level, across many languages, while seeing clear proof that they are improving.',
+    solution:
+      'We built an AI voice conversation experience around real-life roleplay: ordering food, airport check-in, job interviews, small talk and more. The AI adapts to each learner and gently corrects mistakes, and a simple progress dashboard tracks speaking time, daily streaks, vocabulary and estimated fluency level.',
+    process: [
+      { step: '01', title: 'Product & Learning Design', desc: 'Defined the core loop of picking a scenario, speaking with the AI and seeing progress, and mapped the real-life situations learners care about most.' },
+      { step: '02', title: 'AI Voice Conversations', desc: 'Built voice-first roleplay with adaptive responses, so the AI adjusts to each learner\'s level and corrects mistakes without breaking the flow.' },
+      { step: '03', title: 'Progress Dashboard', desc: 'Designed a clean dashboard for speaking minutes, total conversations, daily and best streaks, active vocabulary and estimated level.' },
+      { step: '04', title: 'Launch Site & Early Access', desc: 'Built the minibro.ai marketing site to showcase supported languages and scenarios and drive app downloads during early access.' },
+    ],
+    metrics: [
+      { value: '13', label: 'Languages Supported' },
+      { value: '200+', label: 'Real-Life Roleplay Scenarios' },
+      { value: 'AI', label: 'Voice Conversation Partner' },
+      { value: '4', label: 'Progress Metrics Tracked' },
+    ],
+    portfolioImages: [
+      '/portfolio/MiniBro%20French%20practice%20on%20a%20blue%20phone-1.png',
+      '/portfolio/case-studies/minibro-1.jpg',
+    ],
+    nextProject: 'nexa-career-readiness-platform',
+  },
+
+  'nexa-career-readiness-platform': {
+    industry: 'EdTech / Workforce Development',
+    service: 'Software & App Development',
+    overview:
+      'Nexa is career readiness infrastructure that connects education to employment. We designed and built its web platform and marketing site at trynexa.com, presenting two connected products for education organisations and employers.',
+    challenge:
+      'Nexa serves two very different audiences: education and workforce organisations who prepare learners, and employers who want job-ready talent. The platform and site had to explain both clearly, show the journey from learning to hiring, and turn interest into booked demos.',
+    solution:
+      'We structured the experience around Nexa\'s Prepare → Prove → Progress → Place journey. Nexa Elevate gives organisations personalised learner journeys and real-time staff analytics; SmartScreen helps employers surface role-ready talent using demonstrated skills instead of résumés alone. A focused demo-booking flow and a clear security and privacy section build trust with institutional buyers.',
+    process: [
+      { step: '01', title: 'Audience & Journey Mapping', desc: 'Mapped the needs of education organisations and employers separately, then connected them through one Prepare → Prove → Progress → Place story.' },
+      { step: '02', title: 'Platform UX', desc: 'Designed learner journeys, readiness evidence and staff analytics views for Elevate, and role-specific screening for SmartScreen.' },
+      { step: '03', title: 'Web Build', desc: 'Built a fast, responsive site and platform front end with use cases, products, resources and pricing pages.' },
+      { step: '04', title: 'Demo Conversion', desc: 'Added a structured demo request form with organisation type and use case, plus a newsletter sign-up for career insights.' },
+    ],
+    metrics: [
+      { value: '2', label: 'Connected Products' },
+      { value: '4', label: 'Step Readiness Journey' },
+      { value: 'GDPR', label: '& CCPA-Ready Platform' },
+      { value: 'Web', label: '+ iOS App' },
+    ],
+    portfolioImages: [
+      '/portfolio/Nexa%20career%20readiness%20showcase-2.png',
+      '/portfolio/case-studies/nexa-1.jpg',
+    ],
+    nextProject: 'inflammascan-food-scanning-app',
+  },
+
+  'inflammascan-food-scanning-app': {
+    industry: 'HealthTech / Nutrition',
+    service: 'Software & App Development',
+    overview:
+      'InflammaScan is an anti-inflammatory diet app that scores any meal from a single photo. We designed and built the app experience and its marketing site at inflammascan.app.',
+    challenge:
+      'People trying to reduce inflammation struggle to know which everyday foods affect them. Elimination diets take months, "healthy" foods can still be triggers, and symptoms often appear days later, so manual tracking rarely works. The product had to make this simple enough to use at every meal.',
+    solution:
+      'We built a three-step flow that takes seconds: snap a photo, get an instant InflammaScore of Low, Medium or High with suggestions, and discover patterns over time. A daily dashboard tracks the overall score and symptoms, and after seven days the app highlights personal food triggers, alongside a recipe library and meal planner.',
+    process: [
+      { step: '01', title: 'Problem & User Research', desc: 'Focused the product on the core frustrations: slow elimination diets, misleading "healthy" labels and delayed symptoms.' },
+      { step: '02', title: 'Photo-to-Score Flow', desc: 'Designed a camera-first flow that analyses a meal\'s ingredients and returns a clear Low, Medium or High score with next steps.' },
+      { step: '03', title: 'Dashboard & Insights', desc: 'Built the daily inflammation dashboard, symptom tracking and pattern insights that appear after a week of use.' },
+      { step: '04', title: 'Marketing Site & Launch', desc: 'Built inflammascan.app with features, meal planner, foods, recipes and blog sections, plus App Store and Google Play links and a free trial offer.' },
+    ],
+    metrics: [
+      { value: '1', label: 'Photo to Score a Meal' },
+      { value: '3', label: 'Score Levels (Low / Med / High)' },
+      { value: '7d', label: 'To Personal Trigger Insights' },
+      { value: 'iOS', label: '& Android Apps' },
+    ],
+    portfolioImages: [
+      '/portfolio/InflammaScan%20food%20scanning%20app-3.png',
+      '/portfolio/case-studies/inflammascan-1.jpg',
+      '/portfolio/case-studies/inflammascan-2.jpg',
+      '/portfolio/case-studies/inflammascan-3.jpg',
+    ],
+    nextProject: 'linkquran-quranic-arabic-learning',
+  },
+
+  'linkquran-quranic-arabic-learning': {
+    industry: 'EdTech / Religious Education',
+    service: 'Software & App Development',
+    overview:
+      'LinkQuran helps people understand every word of the Quran through word-by-word Quranic Arabic learning in their own language. We designed and built the learning platform at linkquran.com.',
+    challenge:
+      'Many people recite the Quran without understanding the Arabic. Existing tools were either full translations that skip the words themselves, or academic courses that feel too heavy. LinkQuran needed a calm, focused way to learn the meaning of each word, available in many languages.',
+    solution:
+      'We built a word-by-word reader where learners tap through each verse to see the meaning of every word, supported by vocabulary lessons and study progress tracking. The interface works in nine languages, and one-tap Google sign-in lets learners start in seconds and pick up where they left off.',
+    process: [
+      { step: '01', title: 'Learning Approach', desc: 'Designed the experience around understanding one word at a time, connecting vocabulary directly to the verses where it appears.' },
+      { step: '02', title: 'Word-by-Word Reader', desc: 'Built an interactive reader with per-word meanings, surah and page navigation, and audio-ready controls.' },
+      { step: '03', title: 'Multilingual Platform', desc: 'Made the platform available in nine languages, including English, Urdu, Hindi, Indonesian, Bengali and Turkish.' },
+      { step: '04', title: 'Accounts & Progress', desc: 'Added Google sign-in and study progress tracking so learners can build a consistent habit.' },
+    ],
+    metrics: [
+      { value: '9', label: 'Interface Languages' },
+      { value: 'Word', label: 'by Word Learning' },
+      { value: '1-Tap', label: 'Google Sign-In' },
+      { value: 'Web', label: '& Tablet Ready' },
+    ],
+    portfolioImages: [
+      '/portfolio/LinkQuran%20Quranic%20Arabic%20learning-4.png',
+      '/portfolio/case-studies/linkquran-1.jpg',
+    ],
+    nextProject: 'metha-pani-water-ordering-platform',
+  },
+
+  'metha-pani-water-ordering-platform': {
+    industry: 'Food & Beverage / Delivery',
+    service: 'Software & App Development',
+    overview:
+      'Metha Pani is a bottled drinking water brand. We designed and built its online ordering platform, so customers can browse water sizes and order delivery directly from the brand.',
+    challenge:
+      'For a drinking water brand, trust and convenience are everything. Metha Pani needed a clean, trustworthy online presence where customers could see the product clearly and place a delivery order in a few taps, especially on mobile.',
+    solution:
+      'We built a clean, mobile-first ordering site with a fresh visual style that matches the Metha Pani brand, putting the product and a clear Order Now action front and centre so customers can go from landing on the site to ordering quickly.',
+    process: [
+      { step: '01', title: 'Brand & Ordering Flow', desc: 'Mapped how customers order today and designed a short path from landing on the site to a placed order.' },
+      { step: '02', title: 'Mobile-First Design', desc: 'Designed a bright, clean interface around the product, with clear sizes and a prominent Order Now button.' },
+      { step: '03', title: 'Ordering Platform Build', desc: 'Built the ordering platform and deployed it on fast, reliable hosting.' },
+      { step: '04', title: 'Launch & Handover', desc: 'Tested the order journey on phones and desktop before launch and handed the platform over to the client.' },
+    ],
+    portfolioImages: ['/portfolio/Metha%20Pani%20water%20ordering%20platform-5.png'],
+    nextProject: 'furniture-guy-website-design',
+  },
+
+  'furniture-guy-website-design': {
+    industry: 'Home Services / Furniture Repair',
+    service: 'Website Design',
+    overview:
+      'Furniture Guy is an on-site furniture repair business based near Bedford, serving homes and businesses across six counties. We completely revamped furnitureguy.co.uk and helped connect their social media.',
+    challenge:
+      'Furniture repair customers want to know two things fast: can you fix my piece, and do you cover my area? The business needed a site that answered both instantly, showed real repair quality, and made it effortless to ask for a quote, without long forms.',
+    solution:
+      'We designed a bold, high-contrast site with the "Don\'t despair. We repair." message up front. Visitors can send photos on WhatsApp in one tap, compare before-and-after results with a drag slider, find their repair type, and check their postcode against the service area. Separate paths serve households and commercial clients such as pubs, hotels and care homes.',
+    process: [
+      { step: '01', title: 'Customer Journey', desc: 'Built the site around the questions customers ask first: what can you repair, where do you work and how do I get a quote.' },
+      { step: '02', title: 'Bold Visual Design', desc: 'Created a striking dark-and-yellow design with real repair photography and clear before-and-after comparisons.' },
+      { step: '03', title: 'Quote & Lead Paths', desc: 'Added one-tap WhatsApp photo quotes, click-to-call, and separate household and commercial enquiry routes.' },
+      { step: '04', title: 'Local Service Area', desc: 'Added service area details for all six counties with a postcode checker, plus opening hours and social media links.' },
+    ],
+    metrics: [
+      { value: '6', label: 'Counties Covered' },
+      { value: '1-Tap', label: 'WhatsApp Photo Quotes' },
+      { value: '20+', label: 'Years\' Experience Showcased' },
+      { value: '5★', label: 'Client Review on Trustpilot' },
+    ],
+    testimonial: {
+      quote: 'We have just had our website (furnitureguy.co.uk) completely revamped by Squad Tech Solution.',
+      name: 'Neil Talboys',
+      role: 'Furniture Guy (5★ Trustpilot review)',
+    },
+    portfolioImages: [
+      '/portfolio/Furniture%20Guy%20website%20design-6.png',
+      '/portfolio/case-studies/furnitureguy-2.jpg',
+      '/portfolio/case-studies/furnitureguy-3.jpg',
+    ],
+    nextProject: 'dexsora-digital-presence',
+  },
 }

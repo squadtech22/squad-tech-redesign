@@ -180,7 +180,7 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
               Case Study <FiArrowRight className="w-3 h-3" />
             </Link>
           )}
-          {project.behanceUrl && (
+          {project.behanceUrl && project.behanceUrl !== 'null' && (
             <a
               href={project.behanceUrl}
               target="_blank"

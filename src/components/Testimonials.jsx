@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { testimonials, REVIEW_PROFILES } from '../data/testimonials'
 import useScrollReveal from '../hooks/useScrollReveal'
+import ReviewAvatar from './ReviewAvatar'
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0)
@@ -94,12 +95,7 @@ export default function Testimonials() {
 
             {/* Author */}
             <div className="flex items-center gap-4">
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0"
-                style={{ background: `linear-gradient(135deg, ${t.color}, ${t.color === '#e73103' ? '#f58e1e' : '#e73103'})` }}
-              >
-                {t.initials}
-              </div>
+              <ReviewAvatar t={t} size={48} />
               <div>
                 <div className="text-white font-semibold">{t.name}</div>
                 <div className="text-white/50 text-sm">
@@ -139,12 +135,7 @@ export default function Testimonials() {
               className={`card text-left p-4 transition-all duration-200 ${i === current ? 'border-white/20' : 'opacity-50 hover:opacity-100'}`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                  style={{ background: `linear-gradient(135deg, ${item.color}, ${item.color === '#e73103' ? '#f58e1e' : '#e73103'})` }}
-                >
-                  {item.initials}
-                </div>
+                <ReviewAvatar t={item} size={32} />
                 <div>
                   <div className="text-white text-xs font-semibold">{item.name}</div>
                   <div className="text-white/40 text-xs">{item.company}</div>

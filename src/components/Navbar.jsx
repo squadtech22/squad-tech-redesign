@@ -13,7 +13,8 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', dropdown: 'services', mega: serviceMenu, headerLabel: 'All Services', headerHref: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Resources', dropdown: 'resources', groups: resourceGroups, activePaths: resourcePaths },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Why Squad?', dropdown: 'resources', groups: resourceGroups, activePaths: resourcePaths },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]

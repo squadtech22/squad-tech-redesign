@@ -1,11 +1,12 @@
 'use client'
 
 import { memo } from 'react'
-import Image from 'next/image'
 import { FiZap, FiShield, FiTrendingUp, FiUsers, FiHeart } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import TeamSection from '../components/TeamSection'
+import IndustriesHelped from '../components/IndustriesHelped'
 import { aboutStats } from '../data/stats'
 
 const values = [
@@ -42,14 +43,6 @@ const values = [
 ]
 
 const stats = aboutStats
-
-const team = [
-  { role: 'Growth & Strategy', count: 'Funnels & GTM' },
-  { role: 'Creative & Brand', count: 'Design & Identity' },
-  { role: 'Development', count: 'Web & Platforms' },
-  { role: 'Media Production', count: 'Video & Photography' },
-  { role: 'SEO & Paid Media', count: 'Search & Analytics' },
-]
 
 export default function AboutPage() {
   const { ref, visible } = useScrollReveal()
@@ -117,17 +110,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team structure */}
-      <section className="py-24" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="w-full max-w-[78rem] mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <TeamImage />
-            <TeamInfo team={team} />
-          </div>
-        </div>
-      </section>
-      <Footer />
+      {/* Team members */}
+      <TeamSection />
 
+      {/* Industries we helped */}
+      <IndustriesHelped />
+
+      <Footer />
     </div>
   )
 }
@@ -182,64 +171,3 @@ const ValueCard = memo(function ValueCard({ value, index }) {
     </div>
   )
 })
-
-const TeamImage = memo(function TeamImage() {
-  const { ref, visible } = useScrollReveal()
-  return (
-    <div
-      ref={ref}
-      className={`relative rounded-2xl overflow-hidden border border-white/10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-      style={{ aspectRatio: '4/3', background: 'linear-gradient(135deg, rgba(231,49,3,0.08), rgba(245,142,30,0.04))' }}
-    >
-      <Image
-        src="/images/portfolio-5.avif"
-        alt="Squadtech team"
-        fill
-        sizes="(max-width: 1024px) 100vw, 50vw"
-        className="object-cover opacity-80"
-      />
-    </div>
-  )
-})
-
-const TeamInfo = memo(function TeamInfo({ team }) {
-  const { ref, visible } = useScrollReveal()
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-    >
-      <p className="eyebrow mb-4">Our Team</p>
-      <h2 className="section-title mb-6">
-        30+ Specialists,{' '}
-        <span className="brand-text">One Mission</span>
-      </h2>
-      <p className="text-white/60 leading-relaxed mb-8">
-        No juniors on your account. Every specialist on our team has been hand-picked for their hunger,
-        their expertise, and their ability to communicate clearly. We operate in cross-functional pods
-        that move together — strategy, creative, tech, and analytics in lock-step.
-      </p>
-      <div className="space-y-3">
-        {team.map((t, i) => (
-          <div
-            key={i}
-            className="flex items-center justify-between px-5 py-4 rounded-xl border border-white/10"
-            style={{ background: 'rgba(255,255,255,0.03)' }}
-          >
-            <span className="text-white/70 text-sm font-medium">{t.role}</span>
-            <span
-              className="text-xs font-semibold px-3 py-1 rounded-full"
-              style={{
-                color: i % 2 === 0 ? '#e73103' : '#f58e1e',
-                background: `rgba(${i % 2 === 0 ? '231,49,3' : '245,142,30'},0.1)`,
-              }}
-            >
-              {t.count}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-})
-

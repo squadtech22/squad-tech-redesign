@@ -7,6 +7,7 @@
 // its process steps, pricing landing page (/lp/<related>) and the service name
 // pre-filled on the /start form come from there.
 import { FiCode, FiTrendingUp, FiMonitor, FiCpu, FiFeather, FiUsers } from 'react-icons/fi'
+import { subServices } from './subServices'
 
 const categories = [
   {
@@ -262,10 +263,19 @@ const categories = [
   },
 ]
 
+// Sub-services with a detail page (data/subServices.js) link to it;
+// the rest link to their section on the category page.
 export const serviceMenu = categories.map((cat) => ({
   ...cat,
   href: `/services/${cat.slug}`,
-  items: cat.items.map((item) => ({ ...item, href: `/services/${cat.slug}#${item.id}` })),
+  items: cat.items.map((item) => {
+    const hasPage = Boolean(subServices[`${cat.slug}/${item.id}`])
+    return {
+      ...item,
+      hasPage,
+      href: hasPage ? `/services/${cat.slug}/${item.id}` : `/services/${cat.slug}#${item.id}`,
+    }
+  }),
 }))
 
 export const getCategory = (slug) => serviceMenu.find((c) => c.slug === slug)

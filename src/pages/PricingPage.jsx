@@ -4,6 +4,7 @@ import { memo, useState } from 'react'
 import Link from 'next/link'
 import { FiArrowRight, FiCheck, FiShield } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
+import PricingPlans from '../components/PricingPlans'
 import { services } from '../data/services'
 import { serviceLandings } from '../data/serviceLandings'
 import useScrollReveal from '../hooks/useScrollReveal'
@@ -44,6 +45,9 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+
+      {/* Monthly / yearly marketing plans */}
+      <PricingPlans eyebrow="Marketing Plans" className="pt-4 pb-20" />
 
       {/* Service tabs */}
       <section className="pb-24">

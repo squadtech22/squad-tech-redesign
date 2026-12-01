@@ -1,11 +1,12 @@
 'use client'
 
-import { memo } from 'react'
+import { memo, useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { FiArrowRight, FiArrowUpRight, FiExternalLink } from 'react-icons/fi'
+import { FiArrowRight, FiArrowUpRight, FiExternalLink, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import { testimonials, REVIEW_PROFILES } from '../data/testimonials'
+import ReviewAvatar from '../components/ReviewAvatar'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
 
@@ -149,11 +150,7 @@ export default function ReviewsPage() {
               ))}
             </div>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {testimonials.map((t, i) => (
-              <ReviewCard key={t.name} t={t} index={i} />
-            ))}
-          </div>
+          <ReviewSlider reviews={testimonials} />
         </div>
       </section>
 
@@ -220,8 +217,9 @@ function SuccessStory({ story }) {
             &ldquo;{r.quote}{r.partial ? ' …' : ''}&rdquo;
           </blockquote>
           <figcaption className="flex items-center justify-between gap-3 mt-4 text-xs">
-            <span className="text-white/50">
-              <span className="text-white font-semibold">{r.name}</span>, {r.company}
+            <span className="flex items-center gap-2.5 text-white/50">
+              <ReviewAvatar t={r} size={28} />
+              <span><span className="text-white font-semibold">{r.name}</span>, {r.company}</span>
             </span>
             <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold hover:underline" style={{ color: profile.color }}>
               <SourceLogo source={r.source} size={14} /> {r.partial ? 'Read full review' : `On ${profile.label}`}
@@ -242,48 +240,184 @@ function SuccessStory({ story }) {
   )
 }
 
-const ReviewCard = memo(function ReviewCard({ t, index }) {
-  const { ref, visible } = useScrollReveal()
-  const profile = REVIEW_PROFILES[t.source]
+// Horizontal review slider: scroll-snap track with arrows, dots, swipe and
+// autoplay (pauses on hover/touch/focus and for reduced-motion users).
+function ReviewSlider({ reviews }) {
+  const trackRef = useRef(null)
+  const [active, setActive] = useState(0)
+  const [pages, setPages] = useState(1)
+  const [paused, setPaused] = useState(false)
+  const { ref: revealRef, visible } = useScrollReveal()
+
+  // How many cards fit, and which "page" is currently showing
+  const measure = useCallback(() => {
+    const el = trackRef.current
+    if (!el || !el.children.length) return
+    const card = el.children[0]
+    const step = card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
+    const perView = Math.max(1, Math.round(el.clientWidth / step))
+    const total = Math.max(1, el.children.length - perView + 1)
+    setPages(total)
+    setActive(Math.min(total - 1, Math.round(el.scrollLeft / step)))
+  }, [])
+
+  useEffect(() => {
+    measure()
+    const el = trackRef.current
+    el?.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure)
+    return () => {
+      el?.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+    }
+  }, [measure])
+
+  const goTo = useCallback((i) => {
+    const el = trackRef.current
+    if (!el || !el.children.length) return
+    const card = el.children[0]
+    const step = card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
+    el.scrollTo({ left: i * step, behavior: 'smooth' })
+  }, [])
+
+  const prev = () => goTo(active <= 0 ? pages - 1 : active - 1)
+  const next = useCallback(() => goTo(active >= pages - 1 ? 0 : active + 1), [active, pages, goTo])
+
+  useEffect(() => {
+    if (paused || pages <= 1) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(next, 5000)
+    return () => clearInterval(id)
+  }, [paused, pages, next])
+
   return (
     <div
-      ref={ref}
-      className={`card flex flex-col transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-      style={{ transitionDelay: `${(index % 3) * 80}ms` }}
+      ref={revealRef}
+      className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client reviews"
     >
-      <div className="flex items-center justify-between gap-3 mb-4">
-        <Stars color={profile.color} count={t.rating} />
-        <span className="text-white/30 text-xs">{t.date}</span>
+      <div
+        ref={trackRef}
+        className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); next() }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); prev() }
+        }}
+        tabIndex={0}
+      >
+        {reviews.map((t, i) => (
+          <div
+            key={t.name}
+            className={`snap-start flex-shrink-0 w-[86%] sm:w-[calc((100%-1.25rem)/2)] flex ${reviews.length > 4 ? 'lg:w-[calc((100%-2.5rem)/3)]' : ''}`}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${reviews.length}`}
+          >
+            <ReviewCard t={t} index={i} />
+          </div>
+        ))}
       </div>
-      {t.title && <p className="text-white font-semibold text-sm mb-2">{t.title}</p>}
-      <p className="text-white/65 text-sm leading-relaxed flex-1 mb-6">
-        &ldquo;{t.quote}{t.partial ? ' …' : ''}&rdquo;
-        {t.partial && (
-          <a href={t.url} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs font-semibold hover:underline" style={{ color: profile.color }}>
-            Read the full review →
-          </a>
-        )}
-      </p>
-      <div className="flex items-center gap-3 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div
-          className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0"
-          style={{ background: `linear-gradient(135deg, ${t.color}, #f58e1e)` }}
-        >
-          {t.initials}
+
+      {/* Controls (hidden when every review already fits on screen) */}
+      <div className={`flex items-center justify-between gap-4 mt-8 ${pages <= 1 ? 'hidden' : ''}`}>
+        <div className="flex items-center gap-2" role="tablist" aria-label="Choose review">
+          {Array.from({ length: pages }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Go to review ${i + 1}`}
+              aria-selected={i === active}
+              role="tab"
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-8' : 'w-1.5 bg-white/20 hover:bg-white/40'}`}
+              style={i === active ? { background: 'linear-gradient(90deg, #e73103, #f58e1e)' } : undefined}
+            />
+          ))}
+          <span className="ml-3 text-xs text-white/35 tabular-nums">
+            {active + 1} / {pages}
+          </span>
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-white text-sm font-semibold truncate">{t.name}</p>
-          <p className="text-white/35 text-xs truncate">{t.company !== t.name ? t.company : t.service}</p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous review"
+            className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-[#f58e1e]/60 hover:-translate-x-0.5 transition-all"
+            style={{ background: 'rgba(255,255,255,0.04)' }}
+          >
+            <FiChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next review"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-white hover:translate-x-0.5 transition-all"
+            style={{ background: 'linear-gradient(135deg, #e73103, #f58e1e)' }}
+          >
+            <FiChevronRight className="w-5 h-5" />
+          </button>
         </div>
-        <a href={t.url} target="_blank" rel="noopener noreferrer" aria-label={`View on ${profile.label}`} className="opacity-70 hover:opacity-100 transition-opacity">
-          <SourceLogo source={t.source} size={22} />
-        </a>
-      </div>
-      <div className="mt-3">
-        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: 'rgba(231,49,3,0.1)', color: '#f58e1e' }}>
-          {t.service}
-        </span>
       </div>
     </div>
+  )
+}
+
+const ReviewCard = memo(function ReviewCard({ t }) {
+  const profile = REVIEW_PROFILES[t.source]
+  const subtitle = t.company !== t.name ? t.company : t.service
+  return (
+    <article className="group card p-0 w-full flex flex-col overflow-hidden transition-all duration-300 hover:border-white/20">
+      {/* Profile header */}
+      <header className="relative px-6 pt-6 pb-5" style={{ background: `linear-gradient(180deg, ${profile.color}14, transparent)` }}>
+        <div className="flex items-center gap-4">
+          <span className="inline-flex rounded-full p-[3px] flex-shrink-0 transition-transform duration-300 group-hover:scale-105" style={{ background: 'linear-gradient(135deg, #e73103, #f58e1e)' }}>
+            <span className="block rounded-full p-[2px] bg-[#0b0b0b]">
+              <ReviewAvatar t={t} size={64} />
+            </span>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-white text-base font-bold truncate">{t.name}</p>
+            <p className="text-white/50 text-xs truncate mb-1.5">{subtitle}</p>
+            <a
+              href={t.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold hover:underline"
+              style={{ color: profile.color }}
+            >
+              <SourceLogo source={t.source} size={14} /> Verified {profile.label} review
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Review */}
+      <div className="px-6 pb-6 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <Stars color={profile.color} count={t.rating} />
+          <span className="text-white/30 text-xs">{t.date}</span>
+        </div>
+        {t.title && <p className="text-white font-semibold text-sm mb-2">{t.title}</p>}
+        <p className="text-white/65 text-sm leading-relaxed flex-1">
+          &ldquo;{t.quote}{t.partial ? ' …' : ''}&rdquo;
+          {t.partial && (
+            <a href={t.url} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs font-semibold hover:underline" style={{ color: profile.color }}>
+              Read the full review →
+            </a>
+          )}
+        </p>
+        <div className="mt-5 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: 'rgba(231,49,3,0.1)', color: '#f58e1e' }}>
+            {t.service}
+          </span>
+        </div>
+      </div>
+    </article>
   )
 })

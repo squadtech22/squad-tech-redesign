@@ -8,6 +8,7 @@ import { services } from '../data/services'
 import { serviceLandings } from '../data/serviceLandings'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import PricingPlans from '../components/PricingPlans'
 
 const toRgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 
@@ -111,6 +112,9 @@ export default function ServiceCategoryPage({ slug }) {
         </div>
       </section>
 
+      {/* Monthly / yearly plans (Marketing only) */}
+      {slug === 'marketing' && <PricingPlans className="border-t border-white/[0.06]" />}
+
       {/* Process */}
       {related?.process?.length > 0 && (
         <section className="py-20" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
@@ -206,6 +210,15 @@ const SubServiceCard = memo(function SubServiceCard({ item, index, category }) {
           </li>
         ))}
       </ul>
+      {item.hasPage && (
+        <Link
+          href={item.href}
+          className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold group/more"
+          style={{ color: category.accentColor }}
+        >
+          Explore {item.label} <FiArrowRight className="w-4 h-4 transition-transform group-hover/more:translate-x-1" />
+        </Link>
+      )}
     </div>
   )
 })
