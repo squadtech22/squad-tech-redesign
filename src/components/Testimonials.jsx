@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
-import { testimonials } from '../data/testimonials'
+import { testimonials, REVIEW_PROFILES } from '../data/testimonials'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 export default function Testimonials() {
@@ -58,7 +58,7 @@ export default function Testimonials() {
                   </svg>
                 ))}
               </div>
-              <span className="text-white/40 text-xs leading-none">Rated <span className="text-white/70 font-semibold">Excellent</span> on Trustpilot</span>
+              <span className="text-white/40 text-xs leading-none"><span className="text-white/70 font-semibold">5-star</span> client reviews on Trustpilot</span>
             </div>
           </a>
         </div>
@@ -84,7 +84,12 @@ export default function Testimonials() {
 
             {/* Quote */}
             <blockquote className="text-lg md:text-xl text-white/85 leading-relaxed mb-8 max-w-3xl">
-              "{t.quote}"
+              &ldquo;{t.quote}{t.partial ? ' …' : ''}&rdquo;
+              {t.partial && (
+                <a href={t.url} target="_blank" rel="noopener noreferrer" className="block mt-3 text-sm font-semibold text-[#f58e1e] hover:underline">
+                  Read the full review on {REVIEW_PROFILES[t.source]?.label} →
+                </a>
+              )}
             </blockquote>
 
             {/* Author */}
@@ -97,7 +102,9 @@ export default function Testimonials() {
               </div>
               <div>
                 <div className="text-white font-semibold">{t.name}</div>
-                <div className="text-white/50 text-sm">{t.role}, {t.company} · {t.country}</div>
+                <div className="text-white/50 text-sm">
+                  {t.company !== t.name ? `${t.company} · ` : ''}{t.service} · {'★'.repeat(t.rating || 5)} on {REVIEW_PROFILES[t.source]?.label}
+                </div>
               </div>
             </div>
           </div>

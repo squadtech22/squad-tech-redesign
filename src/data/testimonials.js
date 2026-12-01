@@ -1,75 +1,75 @@
-// ⚠️ DRAFT TESTIMONIALS — REVIEW BEFORE PUBLISHING
-// The quotes and contact names below are AI-drafted placeholders, matched to the
-// real client logos shown in the homepage Clients strip (see components/Clients.jsx).
-// Before these go live, replace each `quote` and `name` with a real, approved
-// statement + real contact from that client. Attributing invented quotes to real,
-// named companies without their sign-off is a legal/compliance risk (FTC 16 CFR 465).
+// Real client reviews, copied word for word from our public review profiles.
+// Used by the home testimonials slider and the /reviews page.
+//
+// To add one: copy the reviewer's name and text exactly as posted (don't edit
+// the wording), and set `source` + `url` so visitors can verify it.
+// `partial: true` means only part of the review is quoted here; the card
+// shows a "Read full review" link to the original.
+
+export const REVIEW_PROFILES = {
+  trustpilot: {
+    label: 'Trustpilot',
+    url: 'https://www.trustpilot.com/review/squadtechsol.com',
+    color: '#00B67A',
+  },
+  facebook: {
+    label: 'Facebook',
+    url: 'https://www.facebook.com/squadtechsolution/reviews',
+    color: '#1877F2',
+    summary: '100% recommend (9 reviews)',
+  },
+}
 
 export const testimonials = [
   {
-    quote: 'Their content strategy turned our social channels from a broadcast feed into a real acquisition engine. Within 90 days our DMs were full of qualified leads and our paid ROAS more than tripled.',
-    name: 'Julian Marsh',
-    role: 'Head of Growth',
-    company: 'Dexsora',
-    country: 'United States',
-    tag: 'Web3',
-    initials: 'JM',
+    quote:
+      'We have just had our website (furnitureguy.co.uk) completely revamped by Squad Tech Solution.',
+    partial: true,
+    title: 'Innovative website designers',
+    name: 'Neil Talboys',
+    role: 'Client',
+    company: 'Furniture Guy',
+    country: 'United Kingdom',
+    tag: 'Trustpilot',
+    initials: 'NT',
+    color: '#e73103',
+    service: 'Website Design',
+    rating: 5,
+    date: 'Nov 2026',
+    source: 'trustpilot',
+    url: 'https://www.trustpilot.com/review/squadtechsol.com',
+    projectUrl: 'https://www.furnitureguy.co.uk/',
+  },
+  {
+    quote:
+      'Squad Tech built our website a while back and completely set up our corporate branding and digital presence. They are real tech entrepreneurs who deliver solid results without any of the typical agency hype. Highly recommend them if you want your business built the right way.',
+    name: 'JJ AutoSales',
+    role: 'Client',
+    company: 'JJ AutoSales',
+    country: 'Facebook review',
+    tag: 'Facebook',
+    initials: 'JJ',
+    color: '#f58e1e',
+    service: 'Website & Branding',
+    rating: 5,
+    date: 'Jul 2026',
+    source: 'facebook',
+    url: 'https://www.facebook.com/squadtechsolution/reviews',
+  },
+  {
+    quote: 'Thanks guys. Helped me a lot to achieve more customer through your social media marketing skills',
+    title: 'Thanks guys',
+    name: 'Haider Ali',
+    role: 'Client',
+    company: 'Social Media Growth',
+    country: 'Pakistan',
+    tag: 'Trustpilot',
+    initials: 'HA',
     color: '#e73103',
     service: 'Social Media Marketing',
-  },
-  {
-    quote: 'We were scaling into new markets with a logo from 2017 and no guidelines. Squad Tech delivered a complete brand system in two weeks — the 60-page brand book alone changed how enterprise prospects perceive us.',
-    name: 'Nadia Farrell',
-    role: 'Marketing Director',
-    company: 'Squad International',
-    country: 'United States',
-    tag: 'Corporate',
-    initials: 'NF',
-    color: '#f58e1e',
-    service: 'Brand Identity',
-  },
-  {
-    quote: 'Our old website looked nothing like a company patients could trust with their equipment needs. The rebuild was fast, mobile-first, and our contact form submissions climbed steadily in the first quarter after launch.',
-    name: 'Robert Callahan',
-    role: 'Operations Director',
-    company: 'AAA DME',
-    country: 'United States',
-    tag: 'Healthcare',
-    initials: 'RC',
-    color: '#e73103',
-    service: 'Web Development',
-  },
-  {
-    quote: 'They rebuilt our local search presence from the ground up — Google Business Profile, reviews, the whole funnel. We now show up in the map pack for the searches that actually bring patients through the door.',
-    name: 'Dana Whitfield',
-    role: 'Practice Manager',
-    company: 'Baybridge Health Care',
-    country: 'United States',
-    tag: 'Healthcare',
-    initials: 'DW',
-    color: '#f58e1e',
-    service: 'SEO & PPC',
-  },
-  {
-    quote: 'As a billing platform, credibility is everything for us. Squad Tech gave us a brand and website that finally match the product — clean, fast, and built to convert demo requests instead of just describing features.',
-    name: 'Priya Nair',
-    role: 'Founder & CEO',
-    company: 'Smartbilling',
-    country: 'United States',
-    tag: 'SaaS',
-    initials: 'PN',
-    color: '#e73103',
-    service: 'Web Development',
-  },
-  {
-    quote: 'The video and photography they produced for us outperformed everything we had before. Professional visuals moved our engagement and ad click-through in a way stock content never did.',
-    name: 'Marcus Lowe',
-    role: 'Brand Manager',
-    company: 'Nexcare',
-    country: 'United States',
-    tag: 'Healthcare',
-    initials: 'ML',
-    color: '#f58e1e',
-    service: 'Media Production',
+    rating: 5,
+    date: 'May 2026',
+    source: 'trustpilot',
+    url: 'https://www.trustpilot.com/review/squadtechsol.com',
   },
 ]

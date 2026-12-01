@@ -16,8 +16,7 @@ const categories = [
     icon: FiCode,
     accentColor: '#e73103',
     description: 'Web, mobile and custom software built to connect your systems and scale with you.',
-    tagline: 'Software that runs your business, not the other way around.',
-    intro:
+    tagline: 'Software that runs your business, not the other way around.',    intro:
       'From customer-facing web apps to the APIs and cloud infrastructure behind them, we design, build and maintain software around how your business actually works. You get working milestones to review along the way, clean documented code, and a team that stays on after launch.',
     items: [
       {

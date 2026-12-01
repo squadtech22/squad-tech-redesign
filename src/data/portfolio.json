@@ -1,19 +1,139 @@
 {
   "categories": [
     "All",
-    "Social",
-    "Web",
-    "Brand",
+    "Software & App Development",
+    "Website Design",
+    "Branding",
+    "Social Media",
     "Media",
-    "SEO",
     "Remote"
   ],
   "projects": [
     {
+      "slug": "furniture-guy-website-design",
+      "title": "Furniture Guy – Website Design",
+      "client": "Furniture Guy",
+      "category": "Website Design",
+      "description": "A bold, conversion-focused website for an on-site furniture repair business in Bedfordshire, with before-and-after showcases and one-tap WhatsApp photo quotes.",
+      "image": "/portfolio/Furniture%20Guy%20website%20design-6.png",
+      "tags": [
+        "Web Design",
+        "Local Business",
+        "Lead Generation"
+      ],
+      "results": [
+        "WhatsApp quote requests",
+        "Before & after showcase",
+        "Multi-county service areas"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://www.furnitureguy.co.uk/"
+    },
+    {
+      "slug": "metha-pani-water-ordering-platform",
+      "title": "Metha Pani – Water Ordering Platform",
+      "client": "Metha Pani",
+      "category": "Software & App Development",
+      "description": "A clean, fresh ordering website for a bottled drinking water brand, letting customers browse sizes and place delivery orders in just a few taps.",
+      "image": "/portfolio/Metha%20Pani%20water%20ordering%20platform-5.png",
+      "tags": [
+        "Web Development",
+        "E-commerce",
+        "Ordering System"
+      ],
+      "results": [
+        "One-tap ordering",
+        "Mobile-first design",
+        "Delivery management"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://methapani.vercel.app/"
+    },
+    {
+      "slug": "linkquran-quranic-arabic-learning",
+      "title": "LinkQuran – Quranic Arabic Learning",
+      "client": "LinkQuran",
+      "category": "Software & App Development",
+      "description": "A focused learning app that teaches Quranic Arabic word by word, with vocabulary lessons and study progress tracking to keep learners consistent.",
+      "image": "/portfolio/LinkQuran%20Quranic%20Arabic%20learning-4.png",
+      "tags": [
+        "Mobile & Tablet App",
+        "EdTech",
+        "UI/UX Design"
+      ],
+      "results": [
+        "Word-by-word study",
+        "Vocabulary builder",
+        "Progress tracking"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://www.linkquran.com/"
+    },
+    {
+      "slug": "inflammascan-food-scanning-app",
+      "title": "InflammaScan – Food Scanning App",
+      "client": "InflammaScan",
+      "category": "Software & App Development",
+      "description": "A health app that scans meals and gives each one an inflammation score, helping users track symptoms, follow progress and find better recipes.",
+      "image": "/portfolio/InflammaScan%20food%20scanning%20app-3.png",
+      "tags": [
+        "Mobile App",
+        "HealthTech",
+        "AI Scanning"
+      ],
+      "results": [
+        "Food scanning",
+        "Daily InflammaScore",
+        "Symptom tracking"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://inflammascan.app/"
+    },
+    {
+      "slug": "nexa-career-readiness-platform",
+      "title": "Nexa – Career Readiness Platform",
+      "client": "Nexa",
+      "category": "Software & App Development",
+      "description": "A career readiness platform that guides people through three clear steps (Prepare, Prove, Progress) with a polished site built to book demos.",
+      "image": "/portfolio/Nexa%20career%20readiness%20showcase-2.png",
+      "tags": [
+        "Web App",
+        "EdTech",
+        "Landing Page"
+      ],
+      "results": [
+        "Prepare, Prove, Progress",
+        "Demo booking flow",
+        "Responsive web app"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://trynexa.com/"
+    },
+    {
+      "slug": "minibro-ai-language-tutor",
+      "title": "MiniBro – AI Language Tutor",
+      "client": "MiniBro",
+      "category": "Software & App Development",
+      "description": "An AI-powered language tutor app where learners practise speaking French in real conversations, getting instant voice responses from a friendly AI.",
+      "image": "/portfolio/MiniBro%20French%20practice%20on%20a%20blue%20phone-1.png",
+      "tags": [
+        "Mobile App",
+        "AI Voice",
+        "EdTech"
+      ],
+      "results": [
+        "AI voice conversations",
+        "Speaking practice",
+        "iOS & Android"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://www.minibro.ai/"
+    },
+    {
       "slug": "dexsora-digital-presence",
       "title": "Dexsora – Digital Presence",
       "client": "Dexsora",
-      "category": "Social",
+      "category": "Social Media",
       "description": "We deployed a hyper-targeted content matrix that elevated community engagement and turned organic social into a primary acquisition channel.",
       "image": "/images/portfolio-dexsora-smm.avif",
       "tags": [
@@ -33,7 +153,7 @@
       "slug": "websites-design-showcase",
       "title": "Websites – Design Showcase",
       "client": "Multiple Clients",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A collection of pixel-perfect web applications built with clean code and smooth animations, engineered to convert at every scroll depth.",
       "image": "/images/portfolio-websites-showcase.avif",
       "tags": [
@@ -53,7 +173,7 @@
       "slug": "redesign-website-digital-creative-agency",
       "title": "Redesign Website for Digital Creative Agency",
       "client": "Digital Creative Agency",
-      "category": "Web",
+      "category": "Website Design",
       "description": "We transformed an outdated digital presence into a high-octane branding ecosystem, resulting in a 45% uplift in qualified inbound leads.",
       "image": "/images/portfolio-redesign-agency.avif",
       "tags": [
@@ -73,7 +193,7 @@
       "slug": "squad-international-brand-identity",
       "title": "Squad International – Brand Identity",
       "client": "Squad International",
-      "category": "Brand",
+      "category": "Branding",
       "description": "A masterclass in corporate minimalism. We built a scalable visual toolkit engineered to command immediate market authority across every touchpoint.",
       "image": "/images/portfolio-squad-international.avif",
       "tags": [
@@ -93,7 +213,7 @@
       "slug": "squad-medical-branding",
       "title": "Squad Medical Supplies – Branding & Stationary",
       "client": "Squad Medical Supplies",
-      "category": "Brand",
+      "category": "Branding",
       "description": "We designed clean, enterprise-grade stationery and brand touchpoints that seamlessly blend strict medical compliance with premium visual identity.",
       "image": "/images/portfolio-squad-medical.avif",
       "tags": [
@@ -113,7 +233,7 @@
       "slug": "shinkyowa-brand-design",
       "title": "Shinkyowa – Brand Design",
       "client": "Shinkyowa",
-      "category": "Brand",
+      "category": "Branding",
       "description": "A rapid design sprint focused on constructing digital-first brand assets and fluid user pathways that convert browsers into loyal customers.",
       "image": "/images/portfolio-shinkyowa.avif",
       "tags": [
@@ -133,7 +253,7 @@
       "slug": "aaa-dme-brand-identity",
       "title": "AAA DME INC – Brand Identity",
       "client": "AAA DME INC",
-      "category": "Brand",
+      "category": "Branding",
       "description": "We delivered a rigid, reliable brand architecture that perfectly aligns this logistics powerhouse's operational excellence with enterprise-level visual authority.",
       "image": "/images/portfolio-aaa-dme.avif",
       "tags": [
@@ -213,7 +333,7 @@
       "slug": "logofolio",
       "title": "LogoFolio",
       "client": "Multiple Clients",
-      "category": "Brand",
+      "category": "Branding",
       "description": "A curated exhibition of standalone logos and iconic wordmarks distilled to their absolute essence — form, meaning, and longevity in perfect balance.",
       "image": "/images/portfolio-logofolio.avif",
       "tags": [
@@ -233,7 +353,7 @@
       "slug": "dexsora-brand-identity",
       "title": "Dexsora – Brand Identity",
       "client": "Dexsora",
-      "category": "Brand",
+      "category": "Branding",
       "description": "We engineered a slick, future-proof visual language that scales effortlessly from small mobile interfaces to large-format commercial environments.",
       "image": "/images/portfolio-dexsora-brand.avif",
       "tags": [
@@ -253,7 +373,7 @@
       "slug": "medora-marketing-web",
       "title": "Medora Marketing LLC – Website Design",
       "client": "Medora Marketing LLC",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A dark, conversion-focused website for a healthcare marketing agency — lead capture forms, data-driven messaging, and a seamless digital presence built to attract patients.",
       "image": "/images/portfolio-medora-marketing.png",
       "tags": [
@@ -273,7 +393,7 @@
       "slug": "atlas-automotive-web",
       "title": "Atlas Automotive – Web Design",
       "client": "Atlas Automotive",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A high-performance e-commerce platform for a trusted Japanese vehicle exporter — real-time stock data, multi-currency support, and global shipment tracking.",
       "image": "/images/portfolio-atlas-automotive.png",
       "tags": [
@@ -293,7 +413,7 @@
       "slug": "auto-trader-web",
       "title": "Auto Trader – Web Design",
       "client": "Auto Trader",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A bold, conversion-focused website for a premium oil solutions provider — clean product cataloguing, oil terminal pages, and a careers flow built for scale.",
       "image": "/images/portfolio-auto-trader.jpg",
       "tags": [
@@ -313,7 +433,7 @@
       "slug": "saas-diplomacy-web",
       "title": "SaaS Diplomacy – Web Design",
       "client": "SaaS Diplomacy",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A sleek, dark-themed web presence for a creative design agency — editorial typography, grid-based layout, and a portfolio showcase engineered to impress at first glance.",
       "image": "/images/portfolio-saas-diplomacy.png",
       "tags": [
@@ -333,7 +453,7 @@
       "slug": "sg-medicals-web",
       "title": "SG Medical Supply – Web & E-Commerce",
       "client": "SG Medical Supply",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A HIPAA-compliant medical supply e-commerce build featuring insurance verification flows, real-time health analytics, and a streamlined order experience.",
       "image": "/images/portfolio-sg-medicals.png",
       "tags": [
@@ -353,7 +473,7 @@
       "slug": "unity-health-web",
       "title": "Unity Health Source – Web & E-Commerce",
       "client": "Unity Health Source",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A full-stack medical equipment platform serving 260k+ patients — FDA-certified product listings, HIPAA compliance, and a 98% on-time delivery track record.",
       "image": "/images/portfolio-unity-health.png",
       "tags": [
@@ -373,7 +493,7 @@
       "slug": "squad-tech-web-design",
       "title": "Squad Tech Solution – Web Design",
       "client": "Squad Tech Solution",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A bold, conversion-focused website built for our own agency — dark theme, animated stats, and a seamless UX designed to turn visitors into clients.",
       "image": "/images/portfolio-squad-tech-web.png",
       "tags": [
@@ -393,7 +513,7 @@
       "slug": "aaa-dme-web-ecommerce",
       "title": "AAA DME INC – Web & E-Commerce Design",
       "client": "AAA DME INC",
-      "category": "Web",
+      "category": "Website Design",
       "description": "Full e-commerce and web design for a medical equipment provider — clean architecture, insurance-verification flow, and product cataloguing built to scale.",
       "image": "/images/portfolio-aaa-dme-web.png",
       "tags": [
@@ -413,7 +533,7 @@
       "slug": "shinkyowa-admin-panel",
       "title": "Shinkyowa – Admin Panel",
       "client": "Shinkyowa",
-      "category": "Web",
+      "category": "Website Design",
       "description": "A custom-built admin dashboard for a Japanese used-car dealer — real-time finance tracking, customer management, and shipment analytics in one sleek interface.",
       "image": "/images/portfolio-shinkyowa-admin.png",
       "tags": [
@@ -433,7 +553,7 @@
       "slug": "altivox-web-ecommerce",
       "title": "Altivox Health Solution – Web & E-Commerce",
       "client": "Altivox Health Solution",
-      "category": "Web",
+      "category": "Website Design",
       "description": "An FDA-certified medical equipment e-commerce platform with HIPAA-compliant intake, insurance verification, and free-shipping conversion triggers.",
       "image": "/images/portfolio-altivox.png",
       "tags": [

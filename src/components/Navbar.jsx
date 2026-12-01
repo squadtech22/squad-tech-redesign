@@ -3,23 +3,17 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { serviceMenu } from '../data/serviceMenu'
+import { resourceGroups, resourcePaths } from '../data/resourceMenu'
 import { usePathname } from 'next/navigation'
 import { FiMenu, FiX, FiChevronDown, FiChevronRight, FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
 
 const rgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 
-const resourceItems = [
-  { label: 'Free Tools & Templates', href: '/resources' },
-  { label: 'Theme Directory', href: '/themes' },
-  { label: 'Blog', href: '/blogs' },
-  { label: 'Writers', href: '/writers' },
-]
-
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', dropdown: 'services', mega: serviceMenu, headerLabel: 'All Services', headerHref: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Resources', dropdown: 'resources', items: resourceItems, activePaths: ['/resources', '/themes', '/blogs', '/writers'] },
+  { label: 'Resources', dropdown: 'resources', groups: resourceGroups, activePaths: resourcePaths },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -97,7 +91,7 @@ export default function Navbar() {
             if (link.dropdown) {
               const isOpen = openDropdown === link.dropdown
               return (
-                <li key={link.label} className={link.mega ? 'static' : 'relative'}>
+                <li key={link.label} className={link.mega || link.groups ? 'static' : 'relative'}>
                   <button
                     onClick={() => setOpenDropdown(isOpen ? null : link.dropdown)}
                     onMouseEnter={() => setOpenDropdown(link.dropdown)}
@@ -238,8 +232,74 @@ export default function Navbar() {
                     )
                   })()}
 
+                  {/* Grouped mega menu (Resources) */}
+                  {link.groups && (
+                    <div
+                      onMouseLeave={() => setOpenDropdown(null)}
+                      className={`absolute top-full inset-x-4 mx-auto max-w-5xl origin-top rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 ease-out ${
+                        isOpen ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' : 'opacity-0 -translate-y-3 scale-[0.98] pointer-events-none'
+                      }`}
+                      style={{ background: 'rgba(10,10,10,0.97)', backdropFilter: 'blur(24px)', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
+                    >
+                      <div className="h-px" style={{ background: 'linear-gradient(90deg, transparent, #e73103, #f58e1e, transparent)' }} />
+                      <div key={isOpen ? 'open' : 'closed'} className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6 p-5">
+                        {link.groups.map((group, gi) => (
+                          <div key={group.title} className="mega-item-in" style={{ animationDelay: `${gi * 60}ms` }}>
+                            <p className="flex items-center gap-2 px-3 mb-2 text-[11px] font-semibold uppercase tracking-widest text-white/40">
+                              <span className="w-1.5 h-1.5 rounded-full" style={{ background: group.color }} />
+                              {group.title}
+                            </p>
+                            <ul className="space-y-0.5">
+                              {group.items.map((item) => {
+                                const ItemIcon = item.icon
+                                return (
+                                  <li key={item.label}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={() => setOpenDropdown(null)}
+                                      className="group/res flex items-start gap-3 px-3 py-2.5 rounded-xl border border-transparent hover:bg-white/[0.04] hover:border-white/10 transition-all duration-200"
+                                    >
+                                      <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-white/[0.06] bg-white/[0.04] transition-all duration-300 group-hover/res:scale-110">
+                                        <ItemIcon className="w-4 h-4 text-white/50 transition-colors duration-200 group-hover/res:text-[var(--res-c)]" style={{ '--res-c': group.color }} />
+                                      </span>
+                                      <span className="min-w-0 flex-1">
+                                        <span className="flex items-center gap-1 text-sm font-medium text-white/80 group-hover/res:text-white transition-colors">
+                                          {item.label}
+                                          <FiArrowRight
+                                            className="w-3 h-3 opacity-0 -translate-x-1 group-hover/res:opacity-100 group-hover/res:translate-x-0 transition-all duration-200"
+                                            style={{ color: group.color }}
+                                          />
+                                        </span>
+                                        <span className="block text-xs text-white/40 leading-snug mt-0.5">{item.desc}</span>
+                                      </span>
+                                    </Link>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 px-8 py-3 border-t border-white/5 bg-white/[0.02]">
+                        <Link href="/reviews#reviews" onClick={() => setOpenDropdown(null)} className="group/tp flex items-center gap-2 text-xs text-white/50 hover:text-white transition-colors">
+                          <span className="flex gap-0.5" aria-hidden="true">
+                            {[...Array(5)].map((_, i) => (
+                              <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#00B67A">
+                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                              </svg>
+                            ))}
+                          </span>
+                          5-star client reviews on Trustpilot &amp; Facebook
+                        </Link>
+                        <Link href="/start" onClick={() => setOpenDropdown(null)} className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#f58e1e] hover:gap-2.5 transition-all">
+                          Start a Project <FiArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Dropdown panel */}
-                  {!link.mega && (
+                  {!link.mega && !link.groups && (
                   <div
                     onMouseLeave={() => setOpenDropdown(null)}
                     className={`absolute top-full left-0 mt-2 w-56 rounded-2xl border border-white/10 overflow-hidden transition-all duration-200 ${
@@ -342,7 +402,34 @@ export default function Navbar() {
                     {link.label}
                     <FiChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {link.mega ? (
+                  {link.groups ? (
+                  <div className={`transition-all duration-200 ${isOpen ? 'max-h-[60vh] overflow-y-auto' : 'max-h-0 overflow-hidden'}`}>
+                    <div className="pl-4 pt-1 pb-2 space-y-4">
+                      {link.groups.map((group) => (
+                        <div key={group.title}>
+                          <p className="flex items-center gap-2 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/40">
+                            <span className="w-1.5 h-1.5 rounded-full" style={{ background: group.color }} />
+                            {group.title}
+                          </p>
+                          {group.items.map((item) => {
+                            const ItemIcon = item.icon
+                            return (
+                              <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={() => setOpen(false)}
+                                className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors duration-200"
+                              >
+                                <ItemIcon className="w-4 h-4 flex-shrink-0" style={{ color: group.color }} />
+                                {item.label}
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  ) : link.mega ? (
                   <div className={`transition-all duration-200 ${isOpen ? 'max-h-[60vh] overflow-y-auto' : 'max-h-0 overflow-hidden'}`}>
                     <div className="pl-4 pt-1 pb-2 space-y-3">
                       <Link
