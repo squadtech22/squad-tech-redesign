@@ -36,3 +36,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Newsletter subscribers (personal data), never commit
+data/newsletter-subscribers.json

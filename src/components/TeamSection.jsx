@@ -69,18 +69,25 @@ function TeamCard({ member, index }) {
       className={`group flex flex-col gap-2 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${index * 90}ms` }}
     >
-      {/* Portrait */}
+      {/* Portrait card */}
       <div
-        className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-white/[0.06]"
-        style={{ background: 'linear-gradient(180deg, #1a1a1a 0%, #0c0c0c 100%)' }}
+        className="rounded-3xl overflow-hidden border border-white/[0.06] transition-all duration-500 group-hover:border-[#f58e1e]/40 group-hover:shadow-[0_18px_50px_rgba(231,49,3,0.22)]"
+        style={{ background: 'linear-gradient(180deg, #1a1a1a 0%, #111 100%)' }}
       >
+        {/* Trait + specialty */}
+        <div className="px-5 pt-5 pb-4">
+          <p className="text-4xl xl:text-[2.6rem] font-black leading-none brand-text tracking-tight">{member.trait}</p>
+          <p className="mt-2 text-right text-[11px] xl:text-xs font-bold uppercase tracking-[0.14em] text-white">{member.specialty}</p>
+        </div>
+
+        <div className="relative aspect-square overflow-hidden">
         {member.photo ? (
           <Image
             src={member.photo}
             alt={`${member.name}, ${member.role}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-            className="object-cover object-top grayscale transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 flex items-end justify-center" aria-hidden="true">
@@ -93,15 +100,8 @@ function TeamCard({ member, index }) {
           </div>
         )}
 
-        {/* Readability fades */}
-        <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-black/80 via-black/30 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/85 to-transparent pointer-events-none" />
-
-        {/* Trait + specialty */}
-        <div className="absolute inset-x-0 top-0 p-5">
-          <p className="text-4xl xl:text-[2.6rem] font-black leading-none brand-text tracking-tight">{member.trait}</p>
-          <p className="mt-2 text-right text-[11px] xl:text-xs font-bold uppercase tracking-[0.14em] text-white">{member.specialty}</p>
-        </div>
+        {/* Fade behind the social links so they stay readable */}
+        <div className={`absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
 
         {/* Social links panel */}
         <div
@@ -145,10 +145,11 @@ function TeamCard({ member, index }) {
         >
           <FiPlus className={`w-5 h-5 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
         </button>
+        </div>
       </div>
 
       {/* Name & role */}
-      <div className="rounded-2xl px-5 py-5 text-center border border-white/[0.06] bg-white/[0.04] transition-colors duration-300 group-hover:border-[#f58e1e]/30">
+      <div className="flex-1 flex flex-col justify-center rounded-2xl px-5 py-5 text-center border border-white/[0.06] bg-white/[0.04] transition-colors duration-300 group-hover:border-[#f58e1e]/30">
         <h3 className="text-white font-bold text-lg">{member.name}</h3>
         <p className="text-white/55 text-sm mt-0.5">{member.role}</p>
       </div>

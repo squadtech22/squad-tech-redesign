@@ -1,7 +1,7 @@
 // Team members shown on /about (components/TeamSection.jsx).
 //
-// To add a photo: put a portrait (ideally 900×1100 or taller) in public/team/
-// and set `photo: '/team/<file>.jpg'`. Without a photo the card shows initials.
+// To add a photo: put a square portrait (1080×1080, like the others) in public/Teams/
+// and set `photo: '/Teams/<File%20Name>.png'`. Without a photo the card shows initials.
 // `trait` is the big orange word on the card; `specialty` the small caps line.
 
 export const team = [
@@ -11,7 +11,7 @@ export const team = [
     trait: 'Creative',
     specialty: 'Brand Strategist',
     initials: 'AH',
-    photo: null,
+    photo: '/Teams/Alex%20Hales.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/alexsquadhales/' },
       { network: 'behance', url: 'https://www.behance.net/alexsquadhales' },
@@ -26,7 +26,7 @@ export const team = [
     trait: 'Engaging',
     specialty: 'Growth Marketer',
     initials: 'JJ',
-    photo: '/team/jessica-jones.jpg',
+    photo: '/Teams/Jessica%20Jones.png',
     socials: [
       { network: 'facebook', url: 'https://www.facebook.com/jessrunsgrowth/' },
       { network: 'instagram', url: 'https://www.instagram.com/jessrunsgrowth' },
@@ -44,7 +44,7 @@ export const team = [
     trait: 'Visionary',
     specialty: 'Web & Product Design',
     initials: 'KG',
-    photo: null,
+    photo: '/Teams/Keith%20Grant.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/keithsquadgrant/' },
       { network: 'behance', url: 'https://www.behance.net/keithsquadgrant' },
@@ -57,7 +57,7 @@ export const team = [
     trait: 'Bold',
     specialty: 'Visual Storyteller',
     initials: 'JJ',
-    photo: null,
+    photo: '/Teams/Jaspher%20James.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/jaspherjames' },
       { network: 'behance', url: 'https://www.behance.net/jaspherjames' },

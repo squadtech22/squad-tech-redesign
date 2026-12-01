@@ -7,6 +7,7 @@ import { resources } from '../data/resources'
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import NewsletterSignup from '../components/NewsletterSignup'
 
 const CATEGORIES = ['All', 'Web Development', 'Social Media', 'Branding', 'SEO & PPC', 'Media Production', 'Strategy', 'AI Prompts']
 const FORMATS = ['Checklist', 'Template', 'Playbook', 'Guide', 'Workbook', 'Calculator', 'Planner', 'Prompt Pack']
@@ -377,6 +378,7 @@ export default function ResourcesPage() {
           </a>
         </div>
       </section>
+      <NewsletterSignup />
       <Footer />
     </div>
   )

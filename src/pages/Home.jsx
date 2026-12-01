@@ -10,6 +10,7 @@ import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
 import Blog from '../components/Blog'
 import Contact from '../components/Contact'
+import NewsletterSignup from '../components/NewsletterSignup'
 import Footer from '../components/Footer'
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <Blog />
+      <NewsletterSignup />
       <Contact />
       <Footer />
     </>
