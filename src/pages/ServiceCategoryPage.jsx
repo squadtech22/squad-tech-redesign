@@ -71,7 +71,7 @@ export default function ServiceCategoryPage({ slug }) {
             {/* Jump list */}
             <div className="card p-6" style={{ borderColor: `rgba(${rgb},0.2)` }}>
               <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">What&apos;s Included</p>
-              <ul className="space-y-1">
+              <ul className={category.items.length > 8 ? 'grid sm:grid-cols-2 gap-1' : 'space-y-1'}>
                 {category.items.map((item, i) => (
                   <li key={item.id}>
                     <a

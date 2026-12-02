@@ -190,7 +190,7 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
               style={{ background: 'rgba(255,255,255,0.04)' }}
             >
               <FiExternalLink className="w-3.5 h-3.5" />
-              View Site
+              {project.behanceUrl.includes('linkedin.com') ? 'LinkedIn' : 'View Site'}
               <FiExternalLink className="w-3 h-3 opacity-60" />
             </a>
           )}

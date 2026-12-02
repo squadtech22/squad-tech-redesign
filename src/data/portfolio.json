@@ -10,6 +10,66 @@
   ],
   "projects": [
     {
+      "slug": "furniture-guy-custom-cms",
+      "title": "Furniture Guy – Custom CMS & Lead Management",
+      "client": "Furniture Guy",
+      "category": "Software & App Development",
+      "description": "A custom admin portal that gives Furniture Guy one place to publish website updates, manage its repair gallery, and follow up on website enquiries.",
+      "image": "/images/projects/furniture-guy-cms/furniture-guy-cms-cover.webp",
+      "tags": [
+        "CMS",
+        "Admin Portal",
+        "Lead Management"
+      ],
+      "results": [
+        "Edit, save & publish",
+        "Before & after gallery",
+        "Searchable lead inbox"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "null"
+    },
+    {
+      "slug": "furniture-guy-branding",
+      "title": "Furniture Guy – Rebranding",
+      "client": "Furniture Guy",
+      "category": "Branding",
+      "description": "A recognizable identity for an on-site furniture repair business, built around furniture silhouettes, a bold wordmark, and a yellow-and-charcoal palette.",
+      "image": "/images/projects/furniture-guy-branding/furniture-guy-branding-cover.webp",
+      "tags": [
+        "Rebranding",
+        "Logo",
+        "Identity"
+      ],
+      "results": [
+        "Logo system",
+        "Light & dark versions",
+        "Print & product mockups"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://www.furnitureguy.co.uk/"
+    },
+    {
+      "slug": "haider-ali-founder-rebranding",
+      "title": "Founder/CEO – Rebranding (LinkedIn & Upwork)",
+      "client": "Haider Ali, Founder & CEO of Squad International",
+      "category": "Branding",
+      "description": "A founder rebrand that brought Haider Ali’s portrait, LinkedIn banner, profile copy, and Featured posts together around a clear message about scaling with outsourced teams.",
+      "image": "/images/projects/haider-ali-founder-rebranding/haider-ali-branding-cover.webp",
+      "tags": [
+        "Personal Branding",
+        "LinkedIn",
+        "Upwork"
+      ],
+      "results": [
+        "Refreshed portrait & banner",
+        "Profile copy rewrite",
+        "Featured posts"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://www.linkedin.com/in/haideralisquad"
+    },
+    {
       "slug": "furniture-guy-website-design",
       "title": "Furniture Guy – Website Design",
       "client": "Furniture Guy",
@@ -28,6 +88,186 @@
       ],
       "accentColor": "#f58e1e",
       "behanceUrl": "https://www.furnitureguy.co.uk/"
+    },
+    {
+      "slug": "all-metal-welding-web",
+      "title": "All Metal Welding Services – Website Design",
+      "client": "All Metal Welding Services",
+      "category": "Website Design",
+      "description": "A bold website for a mobile welding and metal repair specialist in Finchley, London, built around one simple step: send a photo and postcode for a quote.",
+      "image": "/images/projects/all-metal-welding-web/all-metal-welding-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Local Business",
+        "Lead Generation"
+      ],
+      "results": [
+        "Photo + postcode quotes",
+        "WhatsApp & phone contact",
+        "Welding training section"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://allmetalwelding.vercel.app"
+    },
+    {
+      "slug": "bodywork-xpress-web",
+      "title": "Bodywork Xpress – Website Design",
+      "client": "Bodywork Xpress",
+      "category": "Website Design",
+      "description": "A website for a car body repair, respray and alloy wheel specialist, with a clear price guide and photo-based quotes by WhatsApp or form.",
+      "image": "/images/projects/bodywork-xpress-web/bodywork-xpress-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Automotive",
+        "Lead Generation"
+      ],
+      "results": [
+        "Photo quote form",
+        "Price guide",
+        "Before & after gallery"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://bodyworkxpress.vercel.app"
+    },
+    {
+      "slug": "city-carpet-masterz-web",
+      "title": "City Carpet Masterz – Website Design",
+      "client": "City Carpet Masterz",
+      "category": "Website Design",
+      "description": "A fresh, friendly website for a Cape Town carpet, upholstery and home cleaning company, with clear starting prices and WhatsApp quotes.",
+      "image": "/images/projects/city-carpet-masterz-web/city-carpet-masterz-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Cleaning Services",
+        "Local Business"
+      ],
+      "results": [
+        "Starting price list",
+        "3-step booking flow",
+        "WhatsApp quotes"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://citycarpetmasterz.vercel.app"
+    },
+    {
+      "slug": "hibner-sales-web",
+      "title": "Hibner Sales – Website Design",
+      "client": "Hibner Sales",
+      "category": "Website Design",
+      "description": "A website for a refurbished construction and industrial equipment dealer in Shippensburg, PA, with inventory search by category, budget and location.",
+      "image": "/images/projects/hibner-sales-web/hibner-sales-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Equipment Sales",
+        "Inventory"
+      ],
+      "results": [
+        "Inventory search filters",
+        "Warranty & delivery info",
+        "Talk to Kevin contact"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://hibnersales.vercel.app"
+    },
+    {
+      "slug": "anas-technical-web",
+      "title": "Anas Technical Services – Website Design",
+      "client": "Anas Technical Services LLC",
+      "category": "Website Design",
+      "description": "A website for a Dubai renovation, flooring and ceiling contractor, with an instant AED price calculator and a 3D room planner.",
+      "image": "/images/projects/anas-technical-web/anas-technical-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Construction",
+        "Lead Generation"
+      ],
+      "results": [
+        "Instant AED price calculator",
+        "3D room planner",
+        "Free site visit booking"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://anas-technical.vercel.app"
+    },
+    {
+      "slug": "jts-painting-web",
+      "title": "JTS Painting Services – Website Design",
+      "client": "JTS Painting Services",
+      "category": "Website Design",
+      "description": "A website for a West Yorkshire painting and decorating company serving homes, workplaces and industrial units, with a before-and-after slider and WhatsApp enquiries.",
+      "image": "/images/projects/jts-painting-web/jts-painting-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Painting & Decorating",
+        "Local Business"
+      ],
+      "results": [
+        "Before & after slider",
+        "Property manager section",
+        "WhatsApp enquiry form"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://jts-painting.vercel.app"
+    },
+    {
+      "slug": "mtkp-body-shop-web",
+      "title": "M.T.K.P. Body Shop – Website Design",
+      "client": "M.T.K.P. Body Shop & Custom Painting",
+      "category": "Website Design",
+      "description": "A website for a custom paint and collision repair shop in Oakland Park, Florida, with a paint colour picker and a free-estimate form.",
+      "image": "/images/projects/mtkp-body-shop-web/mtkp-body-shop-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Automotive",
+        "Custom Paint"
+      ],
+      "results": [
+        "Custom paint colour picker",
+        "Free estimate form",
+        "Gallery & FAQs"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://mtkp-body-shop.vercel.app"
+    },
+    {
+      "slug": "ideal-auto-web",
+      "title": "Ideal Automotive & Truck Accessories – Website Design",
+      "client": "Ideal Automotive & Truck Accessories",
+      "category": "Website Design",
+      "description": "A website for a Florida automotive and truck accessories installer with two stores, covering lift kits, wheels, interiors and more, with store-specific quote requests and financing.",
+      "image": "/images/projects/ideal-auto-web/ideal-auto-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Automotive",
+        "Multi-Location"
+      ],
+      "results": [
+        "2 store locations",
+        "Quote by store",
+        "Financing options"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://ideal-auto.vercel.app"
+    },
+    {
+      "slug": "ask-paula-web",
+      "title": "Paula Reyes, Financial Clarity Coach – Website Design",
+      "client": "Paula Reyes",
+      "category": "Website Design",
+      "description": "An elegant personal-brand website for a financial clarity coach serving families and business owners, built around booking a free clarity call.",
+      "image": "/images/projects/ask-paula-web/ask-paula-homepage.webp",
+      "tags": [
+        "Web Design",
+        "Personal Brand",
+        "Coaching"
+      ],
+      "results": [
+        "Clarity call booking",
+        "Workshops & speaking",
+        "Books section"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://ask-paula.vercel.app"
     },
     {
       "slug": "metha-pani-water-ordering-platform",
@@ -130,6 +370,46 @@
       "behanceUrl": "https://www.minibro.ai/"
     },
     {
+      "slug": "furniture-guy-social-media",
+      "title": "Furniture Guy – Digital Presence & SMM",
+      "client": "Furniture Guy",
+      "category": "Social Media",
+      "description": "A coordinated social presence for an on-site furniture repair business, built around before-and-after repairs, practical advice, and clear ways to get in touch.",
+      "image": "/images/projects/furniture-guy-social-media/furniture-guy-social-media-cover.webp",
+      "tags": [
+        "Social Media",
+        "Local Presence",
+        "Content"
+      ],
+      "results": [
+        "Instagram, Facebook & TikTok",
+        "Google Business Profile",
+        "Before & after stories"
+      ],
+      "accentColor": "#f58e1e",
+      "behanceUrl": "https://www.instagram.com/furnitureguy.co"
+    },
+    {
+      "slug": "haider-ali-linkedin-growth",
+      "title": "Haider Ali – LinkedIn Lead Generation & Growth",
+      "client": "Haider Ali, Founder & CEO of Squad International",
+      "category": "Social Media",
+      "description": "We refreshed Haider Ali’s LinkedIn presence, supported his Upwork setup, and built a founder page for Squad International. LinkedIn reported 34,544 impressions and 6,020 total followers in its December 2026 dashboards.",
+      "image": "/images/projects/haider-ali-linkedin-growth/haider-ali-social-media-cover.webp",
+      "tags": [
+        "LinkedIn",
+        "Lead Generation",
+        "Founder Content"
+      ],
+      "results": [
+        "34,544 impressions",
+        "6,020 followers",
+        "+63% follower growth"
+      ],
+      "accentColor": "#e73103",
+      "behanceUrl": "https://www.linkedin.com/in/haideralisquad"
+    },
+    {
       "slug": "dexsora-digital-presence",
       "title": "Dexsora – Digital Presence",
       "client": "Dexsora",
@@ -191,7 +471,7 @@
     },
     {
       "slug": "squad-international-brand-identity",
-      "title": "Squad International – Brand Identity",
+      "title": "Squad International – Brand Identity & Stationery",
       "client": "Squad International",
       "category": "Branding",
       "description": "A masterclass in corporate minimalism. We built a scalable visual toolkit engineered to command immediate market authority across every touchpoint.",
@@ -199,7 +479,7 @@
       "tags": [
         "Logo",
         "Brand Book",
-        "Identity"
+        "Stationery"
       ],
       "results": [
         "60-page brand book",
@@ -531,14 +811,14 @@
     },
     {
       "slug": "shinkyowa-admin-panel",
-      "title": "Shinkyowa – Admin Panel",
+      "title": "Shinkyowa – Admin Panel (CRM & Sales Dashboard)",
       "client": "Shinkyowa",
-      "category": "Website Design",
-      "description": "A custom-built admin dashboard for a Japanese used-car dealer — real-time finance tracking, customer management, and shipment analytics in one sleek interface.",
+      "category": "Software & App Development",
+      "description": "A custom CRM and sales/client dashboard for a Japanese used-car dealer — real-time finance tracking, customer management, and shipment analytics in one sleek interface.",
       "image": "/images/portfolio-shinkyowa-admin.png",
       "tags": [
-        "UI/UX Design",
-        "Dashboard",
+        "CRM",
+        "Sales Dashboard",
         "Admin Panel"
       ],
       "results": [

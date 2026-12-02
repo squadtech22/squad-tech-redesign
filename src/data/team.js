@@ -77,6 +77,50 @@ export const team = [
       { network: 'pinterest', url: 'https://www.pinterest.com/jasphersquadjames/' },
     ],
   },
+  // Social links below have no URL yet: fill in `url` and the button appears
+  // on the profile page (entries with an empty url are hidden).
+  {
+    slug: 'mansoor-ali',
+    name: 'Mansoor Ali',
+    role: 'Product/Web Development Engineer',
+    trait: 'Builder',
+    specialty: 'Product & Web Engineering',
+    bio: 'Mansoor turns designs and ideas into fast, reliable websites and web products, owning the build from architecture to launch.',
+    skills: ['Web Development', 'Product Engineering', 'Performance'],
+    initials: 'MA',
+    photo: '/mansoor.png',
+    socials: [
+      { network: 'linkedin', url: '' },
+    ],
+  },
+  {
+    slug: 'taha-ahmed',
+    name: 'Taha Ahmed',
+    role: 'Business Development Officer',
+    trait: 'Driven',
+    specialty: 'Business Development',
+    bio: 'Taha builds the relationships that grow our business, helping new clients find the right services and making sure every partnership starts on the right foot.',
+    skills: ['Business Development', 'Client Relations', 'Partnerships'],
+    initials: 'TA',
+    photo: '/taha.jpeg',
+    socials: [
+      { network: 'behance', url: '' },
+      { network: 'website', url: '' },
+      { network: 'medium', url: '' },
+      { network: 'books', url: '' },
+    ],
+  },
+  {
+    slug: 'saqlain-abbas',
+    name: 'Saqlain Abbas',
+    role: 'Performance Engineer & AI Specialist',
+    trait: 'Sharp',
+    specialty: 'Performance & AI',
+    bio: 'Saqlain makes our clients’ products faster and smarter, tuning performance and putting AI to work where it moves the numbers.',
+    skills: ['Performance Optimization', 'AI Integration', 'Automation'],
+    initials: 'SA',
+    socials: [],
+  },
 ]
 
 export const getTeamMember = (slug) => team.find((m) => m.slug === slug)

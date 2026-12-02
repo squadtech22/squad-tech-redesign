@@ -14,6 +14,117 @@
   .mega-pane-in, .mega-pane-in > *, .mega-item-in { animation: none; }
 }
 
+/* Custom cursor (components/CustomCursor.jsx). Only active once the component
+   adds .has-custom-cursor, i.e. with a mouse and without reduced motion. */
+.custom-cursor { display: none; }
+.has-custom-cursor .custom-cursor { display: block; }
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [role="button"],
+.has-custom-cursor label,
+.has-custom-cursor select,
+.has-custom-cursor summary,
+.has-custom-cursor [data-cursor] { cursor: none; }
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring { opacity: 1; }
+.cursor-dot.is-hidden,
+.cursor-ring.is-hidden { opacity: 0 !important; }
+
+.cursor-dot > span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: #f58e1e;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-dot.is-label > span { transform: scale(0); }
+
+.cursor-ring-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  transition:
+    width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.cursor-ring.is-hover .cursor-ring-shape {
+  --s: 1.6;
+  border-color: rgba(245, 142, 30, 0.7);
+  background-color: rgba(245, 142, 30, 0.08);
+}
+/* Label state: a crisp dark glass circle, resized (not scaled) so text stays sharp */
+.cursor-ring.is-label .cursor-ring-shape {
+  width: 62px;
+  height: 62px;
+  border-color: rgba(245, 142, 30, 0.55);
+  background-color: rgba(12, 12, 12, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(231, 49, 3, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.cursor-ring.is-down .cursor-ring-shape { --s: 0.85; }
+.cursor-ring.is-hover.is-down .cursor-ring-shape { --s: 1.35; }
+.cursor-ring.is-label.is-down .cursor-ring-shape { --s: 0.92; }
+
+.cursor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-ring.is-label .cursor-label {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 120ms;
+}
+.cursor-arrow {
+  color: #f58e1e;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(-3px, 3px);
+}
+.cursor-ring.is-label .cursor-arrow {
+  transform: translate(0, 0);
+  transition-delay: 160ms;
+}
+
+/* Magnetic elements ease back when the pointer leaves */
+[data-magnetic] { transition-property: all; transition-duration: 300ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
 @layer base {
 
   *,

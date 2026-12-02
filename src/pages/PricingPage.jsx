@@ -6,11 +6,15 @@ import { FiArrowRight, FiCheck, FiShield } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import PricingPlans from '../components/PricingPlans'
 import { services } from '../data/services'
-import { serviceLandings } from '../data/serviceLandings'
+import { serviceLandings, landingGroups } from '../data/serviceLandings'
+import { packageGridClass } from './ServiceLandingPage'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
 
-const TABS = services.map((s) => ({ slug: s.slug, title: s.title }))
+const CALENDLY = 'https://calendly.com/squadtechsolution/inquiry'
+
+// One tab per service that has packages
+const TABS = services.filter((s) => serviceLandings[s.slug]).map((s) => ({ slug: s.slug, title: s.title }))
 
 export default function PricingPage() {
   const [active, setActive] = useState(TABS[0].slug)
@@ -76,9 +80,22 @@ export default function PricingPage() {
             <p className="text-white/45 text-sm leading-relaxed max-w-2xl mb-10">{service.description}</p>
           )}
 
-          <div className="grid md:grid-cols-3 gap-5">
-            {landing?.packages?.map((pkg, i) => (
-              <PackageCard key={`${active}-${pkg.name}`} pkg={pkg} slug={active} index={i} />
+          <div className="space-y-14">
+            {landingGroups(landing).map((group, gi) => (
+              <div key={`${active}-${gi}`}>
+                {group.title && (
+                  <div className="mb-8">
+                    {group.eyebrow && <p className="eyebrow mb-2">{group.eyebrow}</p>}
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2">{group.title}</h3>
+                    {group.intro && <p className="text-white/45 text-sm leading-relaxed max-w-2xl">{group.intro}</p>}
+                  </div>
+                )}
+                <div className={`grid ${packageGridClass(group.packages.length)} gap-5`}>
+                  {group.packages.map((pkg, i) => (
+                    <PackageCard key={`${active}-${pkg.name}`} pkg={pkg} landing={landing} slug={active} index={i} />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
 
@@ -115,7 +132,8 @@ export default function PricingPage() {
   )
 }
 
-const PackageCard = memo(function PackageCard({ pkg, slug, index }) {
+const PackageCard = memo(function PackageCard({ pkg, landing, slug, index }) {
+  const cta = landing.cardCta || landing.cta || 'Get Started'
   const { ref, visible } = useScrollReveal()
   return (
     <div
@@ -133,14 +151,15 @@ const PackageCard = memo(function PackageCard({ pkg, slug, index }) {
           className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-xs font-bold text-white whitespace-nowrap"
           style={{ background: 'linear-gradient(135deg, #e73103, #f58e1e)' }}
         >
-          Most Popular
+          {pkg.badge || 'Most Popular'}
         </span>
       )}
       <p className="text-white/40 text-xs uppercase tracking-widest font-semibold mb-3">{pkg.name}</p>
       <p className="mb-1">
         <span className="text-3xl font-bold text-white">{pkg.price}</span>
-        {pkg.period && <span className="text-white/35 text-sm">{pkg.period}</span>}
+        {pkg.period && <span className="text-white/35 text-sm"> {pkg.period}</span>}
       </p>
+      {pkg.finalPrice && <p className="text-white/30 text-xs mb-2">{pkg.finalPrice}</p>}
       <p className="text-white/45 text-sm leading-relaxed mb-6">{pkg.description}</p>
       <div className="space-y-2.5 flex-1 mb-7">
         {pkg.features.map((f, i) => (
@@ -150,12 +169,24 @@ const PackageCard = memo(function PackageCard({ pkg, slug, index }) {
           </div>
         ))}
       </div>
-      <Link
-        href={`/lp/${slug}`}
-        className={pkg.highlighted ? 'btn-primary w-full py-3 text-sm' : 'btn-secondary w-full py-3 text-sm'}
-      >
-        Get Started <FiArrowRight className="w-4 h-4" />
-      </Link>
+      {/* Services with their own CTA book a call; the rest go to the landing page */}
+      {landing.cta ? (
+        <a
+          href={CALENDLY}
+          target="_blank"
+          rel="noreferrer"
+          className={pkg.highlighted ? 'btn-primary w-full py-3 text-sm' : 'btn-secondary w-full py-3 text-sm'}
+        >
+          {cta} <FiArrowRight className="w-4 h-4" />
+        </a>
+      ) : (
+        <Link
+          href={`/lp/${slug}`}
+          className={pkg.highlighted ? 'btn-primary w-full py-3 text-sm' : 'btn-secondary w-full py-3 text-sm'}
+        >
+          {cta} <FiArrowRight className="w-4 h-4" />
+        </Link>
+      )}
     </div>
   )
 })

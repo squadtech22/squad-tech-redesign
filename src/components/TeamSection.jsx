@@ -45,6 +45,27 @@ export default function TeamSection() {
   )
 }
 
+// Tilt the portrait toward the pointer and move a soft glare with it
+const TILT_MAX = 8 // degrees
+
+function handleTilt(e) {
+  if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width
+  const y = (e.clientY - r.top) / r.height
+  el.style.setProperty('--rx', `${(0.5 - y) * TILT_MAX * 2}deg`)
+  el.style.setProperty('--ry', `${(x - 0.5) * TILT_MAX * 2}deg`)
+  el.style.setProperty('--mx', `${x * 100}%`)
+  el.style.setProperty('--my', `${y * 100}%`)
+}
+
+function resetTilt(e) {
+  const el = e.currentTarget
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+}
+
 function TeamCard({ member, index }) {
   const { ref, visible } = useScrollReveal()
   const href = `/team/${member.slug}`
@@ -59,9 +80,22 @@ function TeamCard({ member, index }) {
       <Link
         href={href}
         aria-label={`View ${member.name}'s profile`}
-        className="relative block rounded-3xl overflow-hidden border border-white/[0.06] transition-all duration-500 group-hover:border-[#f58e1e]/40 group-hover:shadow-[0_18px_50px_rgba(231,49,3,0.22)]"
-        style={{ background: 'linear-gradient(180deg, #1a1a1a 0%, #111 100%)' }}
+        data-cursor="View"
+        onPointerMove={handleTilt}
+        onPointerLeave={resetTilt}
+        className="relative block rounded-3xl overflow-hidden border border-white/[0.06] group-hover:border-[#f58e1e]/40 group-hover:shadow-[0_18px_50px_rgba(231,49,3,0.22)]"
+        style={{
+          background: 'linear-gradient(180deg, #1a1a1a 0%, #111 100%)',
+          transform: 'perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
+          transition: 'transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 500ms, box-shadow 500ms',
+        }}
       >
+        {/* Glare that follows the pointer */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 z-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: 'radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(245,142,30,0.18), transparent 55%)' }}
+        />
         <div className="px-5 pt-5 pb-4">
           <p className="text-4xl xl:text-[2.6rem] font-black leading-none brand-text tracking-tight">{member.trait}</p>
           <p className="mt-2 text-right text-[11px] xl:text-xs font-bold uppercase tracking-[0.14em] text-white">{member.specialty}</p>

@@ -221,7 +221,7 @@ export default function CaseStudyPage() {
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-white/10 text-sm font-semibold text-white/60 hover:text-white hover:border-white/20 transition-all duration-200"
                     style={{ background: 'rgba(255,255,255,0.04)' }}
                   >
-                    {project.behanceUrl.includes('behance.net') ? 'View on Behance' : 'Visit Live Site'} <FiExternalLink className="w-4 h-4" />
+                    {project.behanceUrl.includes('behance.net') ? 'View on Behance' : project.behanceUrl.includes('linkedin.com') ? 'View on LinkedIn' : 'Visit Live Site'} <FiExternalLink className="w-4 h-4" />
                   </a>
                 )}
                 <CTASidebar rgb={rgb} />
@@ -242,7 +242,7 @@ export default function CaseStudyPage() {
                     rel="noreferrer"
                     className="btn-primary px-6 py-3 inline-flex"
                   >
-                    {project.behanceUrl.includes('behance.net') ? 'View Full Project on Behance' : 'Visit the Live Site'} <FiExternalLink className="w-4 h-4" />
+                    {project.behanceUrl.includes('behance.net') ? 'View Full Project on Behance' : project.behanceUrl.includes('linkedin.com') ? 'View the LinkedIn Profile' : 'Visit the Live Site'} <FiExternalLink className="w-4 h-4" />
                   </a>
                 )}
               </div>

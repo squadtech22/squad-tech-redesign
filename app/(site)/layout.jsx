@@ -1,6 +1,7 @@
 import Navbar from '../../src/components/Navbar'
 import Footer from '../../src/components/Footer'
 import WhatsAppWidget from '../../src/components/WhatsAppWidget'
+import CustomCursor from '../../src/components/CustomCursor'
 
 export default function SiteLayout({ children }) {
   return (
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }) {
       <main>{children}</main>
       {/* <Footer /> */}
       <WhatsAppWidget />
+      <CustomCursor />
     </div>
   )
 }

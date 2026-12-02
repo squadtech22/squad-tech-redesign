@@ -71,17 +71,17 @@ export default function TeamMemberPage({ slug }) {
                 </div>
               )}
 
-              {member.socials?.length > 0 && (
+              {member.socials?.some((s) => s.url) && (
                 <div className="mb-8">
                   <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-3">Find {firstName} Online</p>
                   <div className="flex flex-wrap gap-2.5">
                     {member.socials.map((s) => {
                       const net = SOCIAL_NETWORKS[s.network]
-                      if (!net) return null
+                      if (!net || !s.url) return null
                       const Icon = net.icon
                       return (
                         <a
-                          key={s.url}
+                          key={`${s.network}-${s.url}`}
                           href={s.url}
                           target="_blank"
                           rel="noopener noreferrer"

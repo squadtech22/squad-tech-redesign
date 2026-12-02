@@ -14,7 +14,15 @@ const navLinks = [
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Why Squad?', dropdown: 'resources', groups: resourceGroups, activePaths: resourcePaths },
-  { label: 'About', href: '/about' },
+  {
+    label: 'Company',
+    dropdown: 'company',
+    activePaths: ['/about', '/team'],
+    items: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Team', href: '/team' },
+    ],
+  },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -188,7 +196,7 @@ export default function Navbar() {
                             </div>
                           </div>
 
-                          <ul className="relative grid grid-cols-2 gap-1.5" style={{ animationDelay: '60ms' }}>
+                          <ul className={`relative grid ${cat.items.length > 8 ? 'grid-cols-3 gap-1' : 'grid-cols-2 gap-1.5'}`} style={{ animationDelay: '60ms' }}>
                             {cat.items.map((item, i) => (
                               <li key={item.label} className="mega-item-in" style={{ animationDelay: `${80 + i * 40}ms` }}>
                                 <Link
@@ -363,7 +371,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden md:block">
-          <Link href="/start" className="btn-primary text-sm px-5 py-2.5">
+          <Link href="/start" data-magnetic className="btn-primary text-sm px-5 py-2.5">
             Start a Project
           </Link>
         </div>

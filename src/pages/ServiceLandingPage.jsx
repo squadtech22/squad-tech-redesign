@@ -5,7 +5,15 @@ import { useParams, redirect } from 'next/navigation'
 import { FiArrowRight, FiCheck, FiStar, FiCalendar } from 'react-icons/fi'
 import { HiCheckCircle } from 'react-icons/hi2'
 import { services } from '../data/services'
-import { serviceLandings } from '../data/serviceLandings'
+import { serviceLandings, landingGroups } from '../data/serviceLandings'
+
+const CALENDLY = 'https://calendly.com/squadtechsolution/inquiry'
+
+// Card grid columns by number of packages in a row
+export const packageGridClass = (count) =>
+  count >= 5 ? 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
+    : count === 4 ? 'md:grid-cols-2 lg:grid-cols-4'
+      : 'md:grid-cols-3'
 
 // ⚠️ DRAFT — same caveat as src/data/testimonials.js: these quotes and contact
 // names are placeholders matched to real client logos. Replace with approved,
@@ -39,6 +47,9 @@ export default function ServiceLandingPage() {
   if (!service || !landing) redirect('/services')
 
   const rgb = service.accentColor === '#e73103' ? '231,49,3' : '245,142,30'
+  const mainCta = landing.cta || 'Book Free Discovery Call'
+  const cardCta = landing.cardCta || landing.cta || 'Get Started'
+  const groups = landingGroups(landing)
 
   return (
     <div className="min-h-screen" style={{ background: '#060606' }}>
@@ -51,7 +62,7 @@ export default function ServiceLandingPage() {
             />
           </Link>
           <a
-            href="https://calendly.com/squadtechsolution/inquiry"
+            href={CALENDLY}
             target="_blank"
             rel="noreferrer"
             className="btn-primary text-sm px-5 py-2.5"
@@ -92,12 +103,12 @@ export default function ServiceLandingPage() {
 
           <div className="flex flex-wrap gap-3 justify-center">
             <a
-              href="https://calendly.com/squadtechsolution/inquiry"
+              href={CALENDLY}
               target="_blank"
               rel="noreferrer"
               className="btn-primary px-8 py-4 text-base"
             >
-              Book Free Discovery Call <FiArrowRight className="w-5 h-5" />
+              {mainCta} <FiArrowRight className="w-5 h-5" />
             </a>
             <Link href={`/services/${slug}`} className="btn-secondary px-8 py-4 text-base">
               See Full Service Details
@@ -106,11 +117,7 @@ export default function ServiceLandingPage() {
 
           {/* Social proof strip */}
           <div className="flex flex-wrap items-center justify-center gap-6 mt-10 text-sm text-white/30">
-            {[
-              `${service.stats[0].value} ${service.stats[0].label}`,
-              `${service.stats[1].value} ${service.stats[1].label}`,
-              `${service.stats[2].value} ${service.stats[2].label}`,
-            ].map((s, i) => (
+            {(service.stats || []).slice(0, 3).map((st) => `${st.value} ${st.label}`).map((s, i) => (
               <span key={i} className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full" style={{ background: service.accentColor }} />
                 {s}
@@ -128,12 +135,34 @@ export default function ServiceLandingPage() {
             <h2 className="section-title">
               Simple, Transparent <span className="brand-text">Packages</span>
             </h2>
-            <p className="section-copy mt-4">All packages are month-to-month. No hidden fees, no long-term contracts.</p>
+            {landing.pricingNote && <p className="section-copy mt-4">{landing.pricingNote}</p>}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
-            {landing.packages.map((pkg, i) => (
-              <PricingCard key={i} pkg={pkg} service={service} rgb={rgb} />
+          <div className="space-y-20">
+            {groups.map((group, gi) => (
+              <div key={gi}>
+                {group.title && (
+                  <div className="text-center max-w-2xl mx-auto mb-10">
+                    {group.eyebrow && <p className="eyebrow mb-3">{group.eyebrow}</p>}
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">{group.title}</h3>
+                    {group.intro && <p className="text-white/50 text-sm leading-relaxed">{group.intro}</p>}
+                  </div>
+                )}
+                <div className={`grid ${packageGridClass(group.packages.length)} gap-5`}>
+                  {group.packages.map((pkg, i) => (
+                    <PricingCard key={i} pkg={pkg} service={service} rgb={rgb} cta={cardCta} />
+                  ))}
+                </div>
+                {group.notes && (
+                  <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8">
+                    {group.notes.map((note) => (
+                      <span key={note} className="flex items-center gap-2 text-sm text-white/45">
+                        <FiCheck className="w-3.5 h-3.5" style={{ color: service.accentColor }} /> {note}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -245,12 +274,12 @@ export default function ServiceLandingPage() {
             Book a free 30-minute discovery call. We'll review your current situation, identify the highest-impact opportunities, and tell you exactly what we'd do — before you commit to anything.
           </p>
           <a
-            href="https://calendly.com/squadtechsolution/inquiry"
+            href={CALENDLY}
             target="_blank"
             rel="noreferrer"
             className="btn-primary px-10 py-4 text-base inline-flex"
           >
-            Book Free Discovery Call <FiArrowRight className="w-5 h-5" />
+            {mainCta} <FiArrowRight className="w-5 h-5" />
           </a>
           <p className="text-white/25 text-sm mt-4">No commitment. No credit card. 100% free.</p>
         </div>
@@ -264,7 +293,7 @@ export default function ServiceLandingPage() {
   )
 }
 
-function PricingCard({ pkg, service, rgb }) {
+function PricingCard({ pkg, service, rgb, cta }) {
   return (
     <div
       className={`rounded-2xl border flex flex-col transition-all duration-300 ${pkg.highlighted ? 'border-transparent relative' : 'border-white/10'
@@ -276,15 +305,15 @@ function PricingCard({ pkg, service, rgb }) {
     >
       {pkg.highlighted && (
         <div
-          className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold text-white"
+          className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold text-white whitespace-nowrap"
           style={{ background: `linear-gradient(135deg, ${service.accentColor}, ${service.accentColor === '#e73103' ? '#f58e1e' : '#e73103'})` }}
         >
-          Most Popular
+          {pkg.badge || 'Most Popular'}
         </div>
       )}
       <div className="p-7 flex flex-col flex-1">
         <p className="text-white font-bold text-lg mb-1">{pkg.name}</p>
-        <div className="flex items-end gap-1 mb-3">
+        <div className="flex flex-wrap items-end gap-1 mb-3">
           <span className="text-3xl font-black" style={{ color: service.accentColor }}>{pkg.price}</span>
           <span className="text-white/30 text-sm pb-1">{pkg.period}</span>
         </div>
@@ -301,14 +330,14 @@ function PricingCard({ pkg, service, rgb }) {
           ))}
         </ul>
         <a
-          href="https://calendly.com/squadtechsolution/inquiry"
+          href={CALENDLY}
           target="_blank"
           rel="noreferrer"
           className={`flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${pkg.highlighted ? 'btn-primary' : 'border border-white/10 text-white/70 hover:text-white hover:border-white/20'
             }`}
           style={!pkg.highlighted ? { background: 'rgba(255,255,255,0.04)' } : {}}
         >
-          Get Started <FiArrowRight className="w-4 h-4" />
+          {cta} <FiArrowRight className="w-4 h-4" />
         </a>
       </div>
     </div>
