@@ -1,6 +1,6 @@
 import Navbar from '../../src/components/Navbar'
-import Footer from '../../src/components/Footer'
-import WhatsAppWidget from '../../src/components/WhatsAppWidget'
+import AssistantWidget from '../../src/components/AssistantWidget'
+import SquadPill from '../../src/components/SquadPill'
 import CustomCursor from '../../src/components/CustomCursor'
 
 export default function SiteLayout({ children }) {
@@ -8,8 +8,8 @@ export default function SiteLayout({ children }) {
     <div className="min-h-screen font-sans">
       <Navbar />
       <main>{children}</main>
-      {/* <Footer /> */}
-      <WhatsAppWidget />
+      <SquadPill />
+      <AssistantWidget />
       <CustomCursor />
     </div>
   )

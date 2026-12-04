@@ -336,3 +336,70 @@
   background: linear-gradient(#e73103, #f58e1e);
   border-radius: 2px;
 }
+/* ─────────────────────────────────────────────────────────────
+   Light sections — add `section-light` to any section to flip it
+   to a warm light surface for dark/light contrast across the site.
+   Re-maps the dark-theme utilities used inside it.
+   ───────────────────────────────────────────────────────────── */
+.section-light {
+  --ink: 17, 17, 17;
+  background: #fbf6f0;
+  color: rgb(var(--ink));
+}
+.section-light .text-white { color: rgb(var(--ink)) !important; }
+.section-light .text-white\/90 { color: rgba(var(--ink), 0.9) !important; }
+.section-light .text-white\/80 { color: rgba(var(--ink), 0.82) !important; }
+.section-light .text-white\/75,
+.section-light .text-white\/70 { color: rgba(var(--ink), 0.78) !important; }
+.section-light .text-white\/65,
+.section-light .text-white\/60 { color: rgba(var(--ink), 0.72) !important; }
+.section-light .text-white\/55,
+.section-light .text-white\/50 { color: rgba(var(--ink), 0.66) !important; }
+.section-light .text-white\/45,
+.section-light .text-white\/40 { color: rgba(var(--ink), 0.6) !important; }
+.section-light .text-white\/35,
+.section-light .text-white\/30 { color: rgba(var(--ink), 0.52) !important; }
+.section-light .text-white\/20 { color: rgba(var(--ink), 0.35) !important; }
+.section-light .hover\:text-white:hover { color: #e73103 !important; }
+.section-light .border-white\/5,
+.section-light .border-white\/\[0\.06\],
+.section-light .border-white\/10,
+.section-light .border-white\/15,
+.section-light .border-white\/20 { border-color: rgba(var(--ink), 0.1) !important; }
+.section-light .card {
+  background: #ffffff;
+  border-color: rgba(var(--ink), 0.08);
+  box-shadow: 0 10px 30px rgba(120, 60, 20, 0.06);
+}
+.section-light .card:hover { border-color: rgba(231, 49, 3, 0.35); }
+.section-light .eyebrow {
+  color: #c2410c;
+  border-color: rgba(231, 49, 3, 0.25);
+  background: rgba(245, 142, 30, 0.1);
+}
+.section-light .section-copy { color: rgba(var(--ink), 0.68); }
+.section-light .btn-secondary {
+  color: rgb(var(--ink));
+  border-color: rgba(var(--ink), 0.15);
+  background: #ffffff;
+}
+.section-light .btn-secondary:hover { border-color: #e73103; color: #e73103; }
+
+/* Orange band — high-contrast brand strip (CTAs) */
+.section-orange {
+  background: linear-gradient(135deg, #e73103 0%, #f58e1e 100%);
+  color: #fff;
+}
+.section-orange .btn-primary {
+  background: #111;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+.section-orange .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

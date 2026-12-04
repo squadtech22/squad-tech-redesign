@@ -1,40 +1,32 @@
 'use client'
 
-const clients = [
-  { name: 'AAA DME', logo: '/images/clients/aaa-dme.png' },
-  { name: 'Atlantic Medical Supply', logo: '/images/clients/atlantic-medical.png' },
-  { name: 'B8 Equipment', logo: '/images/clients/b8-equipment.png' },
-  { name: 'Baybridge Health Care', logo: '/images/clients/baybridge.png' },
-  { name: 'Dexsora', logo: '/images/clients/dexsora.png' },
-  { name: 'GW', logo: '/images/clients/Gw.png' },
-  { name: 'MM', logo: '/images/clients/MM.png' },
-  { name: 'Nexcare', logo: '/images/clients/Nexcare.png' },
-  { name: 'Premiere', logo: '/images/clients/Premiere.png' },
-  { name: 'Reshape', logo: '/images/clients/Reshape.png', large: true },
-  { name: 'S8', logo: '/images/clients/S8.png' },
-  { name: 'Shinkyowa', logo: '/images/clients/Shinkyowa.png' },
-  { name: 'Smartbilling', logo: '/images/clients/Smartbilling.png' },
-  { name: 'Squad International', logo: '/images/clients/Squad International.png' },
-  { name: 'Squad Medical', logo: '/images/clients/Squad Medical.png' },
-]
+import Link from 'next/link'
+import { stripClients } from '../data/clients'
 
 // Duplicate so -50% translate = exactly one set width, guaranteed seamless loop
-const track = [...clients, ...clients]
+const track = [...stripClients, ...stripClients]
 
-function ClientLogo({ client }) {
+function ClientLogo({ client, hidden }) {
   return (
-    <div className="flex-shrink-0 flex items-center justify-center px-8 cursor-default">
+    <Link
+      href={`/clients/${client.slug}`}
+      aria-label={`${client.name}: reviews, results and work`}
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
+      data-cursor
+      className="group flex-shrink-0 flex flex-col items-center justify-center gap-2 px-8 py-2 rounded-2xl"
+    >
       <img
         src={client.logo}
         alt={client.name}
-        className={`${client.large ? 'h-20' : 'h-14'} w-auto object-contain max-w-[200px] transition-all duration-300`}
+        className={`${client.large ? 'h-20' : 'h-14'} w-auto object-contain max-w-[200px] transition-all duration-300 [filter:brightness(0)_invert(1)_opacity(0.5)] group-hover:[filter:none] group-focus-visible:[filter:none]`}
         loading="lazy"
         decoding="async"
-        style={{ filter: 'brightness(0) invert(1) opacity(0.5)' }}
-        onMouseEnter={e => e.currentTarget.style.filter = 'brightness(1) invert(0) opacity(1)'}
-        onMouseLeave={e => e.currentTarget.style.filter = 'brightness(0) invert(1) opacity(0.5)'}
       />
-    </div>
+      <span className="text-[10px] font-semibold uppercase tracking-widest text-[#f58e1e] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+        View work →
+      </span>
+    </Link>
   )
 }
 
@@ -43,18 +35,18 @@ export default function Clients() {
     <section className="py-14 border-y border-white/5 overflow-hidden">
       <div className="w-full max-w-[78rem] mx-auto px-4 mb-8 text-center">
         <p className="text-white/40 text-xs font-semibold uppercase tracking-widest">
-          Trusted by <span style={{ color: '#f58e1e' }}>67+ companies</span> worldwide
+          Trusted by <span style={{ color: '#f58e1e' }}>67+ companies</span> worldwide · click a logo to see the work
         </p>
       </div>
 
       <div className="relative">
-        {/* Scrolling track — pause on hover */}
+        {/* Scrolling track — pause on hover/focus */}
         <div
-          className="flex items-center animate-marquee hover:[animation-play-state:paused]"
+          className="flex items-center animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]"
           style={{ willChange: 'transform', width: 'max-content' }}
         >
           {track.map((client, i) => (
-            <ClientLogo key={i} client={client} />
+            <ClientLogo key={i} client={client} hidden={i >= stripClients.length} />
           ))}
         </div>
       </div>

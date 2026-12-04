@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { FiArrowRight, FiAward } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import { testimonials, REVIEW_PROFILES } from '../data/testimonials'
-import { ReviewCard, ReviewProfiles, SourceLogo } from '../components/ReviewBits'
+import { ReviewCard, SourceLogo } from '../components/ReviewBits'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import ReviewWall from '../components/ReviewWall'
 
 const stats = [
   { value: '98%', label: 'Client Satisfaction' },
@@ -39,12 +40,18 @@ export default function ReviewsPage() {
               </div>
             ))}
           </div>
-          <ReviewProfiles />
         </div>
       </section>
 
+      {/* Scrolling review wall — click any review to read it in full */}
+      <ReviewWall
+        eyebrow="Client feedback"
+        title={<>Every Review, <span className="brand-text">Word for Word</span></>}
+        showAllLink={false}
+      />
+
       {/* All reviews */}
-      <section id="reviews" className="py-20 scroll-mt-24" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <section id="reviews" className="py-20 scroll-mt-24">
         <div className="w-full max-w-[78rem] mx-auto px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
             <div className="max-w-2xl">

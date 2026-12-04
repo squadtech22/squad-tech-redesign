@@ -1,6 +1,7 @@
 import { services } from '../src/data/services'
 import { serviceMenu } from '../src/data/serviceMenu'
 import { projects } from '../src/data/portfolio'
+import { clients } from '../src/data/clients'
 import { posts } from '../src/data/blog'
 import { authors } from '../src/data/authors'
 import { themeCategories } from '../src/data/themes'
@@ -72,6 +73,12 @@ export default function sitemap() {
     })),
     ...projects.map((p) => ({
       url: `${SITE_URL}/portfolio/${p.slug}`,
+      priority: 0.6,
+      changeFrequency: 'monthly',
+      lastModified: now,
+    })),
+    ...clients.filter((c) => !c.pending).map((c) => ({
+      url: `${SITE_URL}/clients/${c.slug}`,
       priority: 0.6,
       changeFrequency: 'monthly',
       lastModified: now,

@@ -1,14 +1,34 @@
-import Image from 'next/image'
+'use client'
 
-// Reviewer avatar: the client's logo/photo when we have one, otherwise initials.
+import { useState } from 'react'
+
+// Reviewer avatar: the reviewer's own photo when we have one, then the client's
+// logo, otherwise initials. Falls through automatically if an image is missing.
 export default function ReviewAvatar({ t, size = 40 }) {
-  if (t.logo) {
+  const sources = [t.photo, t.logo].filter(Boolean)
+  const [idx, setIdx] = useState(0)
+  const src = sources[idx]
+
+  if (src) {
     return (
       <span
         className="relative block rounded-full overflow-hidden flex-shrink-0 bg-white ring-1 ring-white/15"
         style={{ width: size, height: size }}
       >
-        <Image src={t.logo} alt={t.company || t.name} fill sizes={`${size * 2}px`} className="object-cover" />
+        <img
+          src={src}
+          alt={t.photo && idx === 0 ? t.name : t.company || t.name}
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+          onError={() => setIdx((i) => i + 1)}
+          // The image may have failed before hydration attached onError
+          ref={(el) => {
+            if (el && el.complete && el.naturalWidth === 0) setIdx((i) => (i === idx ? i + 1 : i))
+          }}
+        />
       </span>
     )
   }

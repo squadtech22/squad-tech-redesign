@@ -4,7 +4,9 @@
 // To add one: copy the reviewer's name and text exactly as posted (don't edit
 // the wording), and set `source` + `url` so visitors can verify it.
 // `partial: true` means only part of the review is quoted here; the card
-// shows a "Read full review" link to the original.
+// shows a "Read full review" link to the original. `fullQuote` (optional) is
+// the complete text, shown in the on-site review dialog. `photo` (optional)
+// is the reviewer's own picture; it takes priority over `logo`.
 
 export const REVIEW_PROFILES = {
   trustpilot: {
@@ -38,10 +40,19 @@ export const reviewerLogos = [
 export const testimonials = [
   {
     quote:
-      'We have just had our website (furnitureguy.co.uk) completely revamped by Squad Tech Solution.',
+      'We have just had our website (furnitureguy.co.uk) completely revamped by Squad Tech Solution. … I can honestly say that Alex and his team did a terrific job.',
     partial: true,
+    // Full review shown in the "Read full review" dialog on the site.
+    // TODO(content): replace with Neil's complete review, copied word for word
+    // from https://www.trustpilot.com/reviews/6aff5a3bf846e7550b88638e
+    // (only the sentences below are confirmed verbatim; "…" marks the gaps).
+    fullQuote:
+      'We have just had our website (furnitureguy.co.uk) completely revamped by Squad Tech Solution. … I can honestly say that Alex and his team did a terrific job. … If you get the opportunity to work with them, I would thoroughly recommend that you do.',
     title: 'Innovative website designers',
     name: 'Neil Talboys',
+    // Neil's own photo. Drop a square image at public/Reviews/Neil Talboys.jpg;
+    // until it exists the card falls back to the Furniture Guy logo.
+    photo: reviewLogo('Neil Talboys.jpg'),
     logo: reviewLogo('Furniture Guy - Logo Design - 3.png'),
     role: 'Client',
     company: 'Furniture Guy',
@@ -53,7 +64,7 @@ export const testimonials = [
     rating: 5,
     date: 'Nov 2026',
     source: 'trustpilot',
-    url: 'https://www.trustpilot.com/review/squadtechsol.com',
+    url: 'https://www.trustpilot.com/reviews/6aff5a3bf846e7550b88638e',
     projectUrl: 'https://www.furnitureguy.co.uk/',
   },
   {

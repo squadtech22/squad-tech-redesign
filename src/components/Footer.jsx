@@ -47,31 +47,24 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer style={{ borderTop: '1px solid rgba(255,255,255,0.08)', background: 'rgba(0,0,0,0.4)' }}>
+    <footer>
       {/* CTA Banner */}
-      <div className="border-b" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+      <div className="section-orange">
         <div className="w-full max-w-[78rem] mx-auto px-4 py-14">
-          <div
-            className="rounded-3xl px-8 md:px-14 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden border border-white/10"
-            style={{ background: 'linear-gradient(135deg, rgba(231,49,3,0.12), rgba(245,142,30,0.06))' }}
-          >
-            <div
-              className="absolute right-0 top-0 w-64 h-64 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(231,49,3,0.08), transparent 70%)' }}
-            />
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative">
             <div className="relative z-10">
-              <p className="eyebrow mb-3">Let's build</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-white/80 mb-3">Let&apos;s build</p>
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                Deploy a High-Converting Strategy
+                Ready When You Are
               </h3>
-              <p className="section-copy max-w-lg">
+              <p className="text-white/85 text-base md:text-lg leading-relaxed max-w-lg">
                 Ready to partner with a hungry agency that puts the work up first? See it before you pay.
               </p>
             </div>
             <div className="relative z-10 flex flex-col sm:flex-row gap-3 flex-shrink-0">
-              <a href="mailto:inquiry@squadtechsol.com" className="btn-primary px-6 py-3 text-sm">
-                Send an Email <FiArrowRight className="w-4 h-4" />
-              </a>
+              <Link href="/contact" className="btn-primary px-6 py-3 text-sm">
+                Contact Us <FiArrowRight className="w-4 h-4" />
+              </Link>
               <a
                 href="https://calendly.com/squadtechsolution/inquiry"
                 target="_blank"
@@ -85,13 +78,14 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Main footer grid */}
+      {/* Main footer grid — light surface for contrast with the dark page */}
+      <div className="section-light">
       <div className="w-full max-w-[78rem] mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10">
           {/* Brand block */}
           <div>
             <img
-              src="/images/logo.avif"
+              src="/images/logo-light.avif"
               alt="Squadtech Solution"
               className="h-12 w-auto object-contain mb-5"
               onError={(e) => {
@@ -115,7 +109,7 @@ export default function Footer() {
 
           {/* Quick links & Resources */}
           <div>
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mb-5">Quick Links</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mb-5">Quick Links</p>
             <div className="space-y-3">
               {quickLinks.map((item) =>
                 item.href.startsWith('http') ? (
@@ -126,7 +120,7 @@ export default function Footer() {
               )}
             </div>
 
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mt-8 mb-5">Resources</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mt-8 mb-5">Resources</p>
             <div className="space-y-3">
               {Resources.map((item) =>
                 item.href.startsWith('http') ? (
@@ -140,14 +134,14 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mb-5">Services</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mb-5">Services</p>
             <div className="space-y-3">
               {serviceLinks.map((item) => (
                 <Link key={item.slug} href={`/services/${item.slug}`} className="block text-white/50 text-sm hover:text-white transition-colors duration-200">{item.label}</Link>
               ))}
             </div>
 
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mt-8 mb-5">Industries</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mt-8 mb-5">Industries</p>
             <div className="space-y-3">
               {industryLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="block text-white/50 text-sm hover:text-white transition-colors duration-200">{item.label}</Link>
@@ -157,7 +151,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mb-5">Social</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mb-5">Social</p>
             <div className="grid grid-cols-4 gap-2">
               {socials.map(({ label, href, icon }) => (
                 <a
@@ -166,10 +160,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="w-10 h-10 rounded-xl border border-orange-400/30 flex items-center justify-center transition-all duration-200"
-                  style={{ background: 'rgba(245,142,30,0.1)', color: '#f58e1e' }}
+                  className="w-10 h-10 rounded-xl border border-orange-400/40 flex items-center justify-center transition-all duration-200"
+                  style={{ background: 'rgba(245,142,30,0.12)', color: '#d9480f' }}
                   onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #e73103, #f58e1e)'; e.currentTarget.style.color = '#fff' }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(245,142,30,0.1)'; e.currentTarget.style.color = '#f58e1e' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(245,142,30,0.12)'; e.currentTarget.style.color = '#d9480f' }}
                 >
                   {icon}
                 </a>
@@ -177,7 +171,7 @@ export default function Footer() {
             </div>
 
             {/* Newsletter */}
-            <p className="text-white text-xs font-semibold uppercase tracking-widest mt-8 mb-3">Newsletter</p>
+            <p className="text-[#c2410c] text-xs font-semibold uppercase tracking-widest mt-8 mb-3">Newsletter</p>
             <p className="text-white/40 text-xs leading-relaxed mb-4">One practical growth playbook per week.</p>
             <NewsletterCTA variant="button" />
           </div>
@@ -186,7 +180,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           className="mt-14 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+          style={{ borderTop: '1px solid rgba(17,17,17,0.1)' }}
         >
           <p className="text-white/30 text-sm">© {year} Squad Tech Solution. All rights reserved.</p>
           <div className="flex items-center gap-6">
@@ -194,6 +188,7 @@ export default function Footer() {
             <Link href="/terms" className="text-white/30 text-sm hover:text-white/60 transition-colors">Terms of Service</Link>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   )
