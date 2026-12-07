@@ -8,7 +8,7 @@ import { FiArrowRight, FiClock, FiCalendar, FiArrowLeft } from 'react-icons/fi'
 import { posts as staticPosts, resolvePostResources } from '../data/blog'
 import { resolveAuthor, authorUrl } from '../data/authors'
 import AuthorAvatar from '../components/AuthorAvatar'
-import { resources as allResources } from '../data/resources'
+import { resources as allResources, isPaidResource, resourceContactHref } from '../data/resources'
 import { FiDownload } from 'react-icons/fi'
 import NewsletterCTA from '../components/NewsletterCTA'
 import useScrollReveal from '../hooks/useScrollReveal'
@@ -164,7 +164,7 @@ export default function BlogPost() {
                   {freeResources.map((res) => (
                     <Link
                       key={res.slug}
-                      href={`/resources?r=${res.slug}`}
+                      href={isPaidResource(res) ? resourceContactHref(res) : `/resources?r=${res.slug}`}
                       className="group flex items-start gap-4 rounded-xl border border-white/08 hover:border-white/20 p-4 transition-all duration-300"
                       style={{ background: 'rgba(255,255,255,0.03)' }}
                     >

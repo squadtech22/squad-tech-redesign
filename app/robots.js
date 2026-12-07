@@ -9,7 +9,7 @@ export default function robots() {
       userAgent: '*',
       // The more specific /lp/<slug> allow wins over the /lp/ disallow
       allow: ['/', ...indexableLandings.map((slug) => `/lp/${slug}`)],
-      disallow: ['/thank-you', '/lp/'],
+      disallow: ['/thank-you', '/lp/', '/admin/'],
     },
     sitemap: 'https://squadtechsol.com/sitemap.xml',
   }

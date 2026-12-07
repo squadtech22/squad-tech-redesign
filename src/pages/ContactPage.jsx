@@ -1,12 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { FiSend, FiMapPin, FiPhone, FiMail, FiCalendar, FiArrowRight } from 'react-icons/fi'
+import { FiSend, FiMapPin, FiPhone, FiMail, FiCalendar, FiArrowRight, FiClipboard } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
+import InquiryFormModal from '../components/InquiryFormModal'
 import { serviceMenu } from '../data/serviceMenu'
+import { resources, isPaidResource } from '../data/resources'
 
 const info = [
   { icon: FiMapPin, label: 'Address', value: '971 US Highway Suite 202N, Branchburg, NJ 08876, United States', href: null },
@@ -67,6 +69,7 @@ export default function ContactPage() {
 
 function ContactInfo() {
   const { ref, visible } = useScrollReveal()
+  const [inquiryOpen, setInquiryOpen] = useState(false)
 
   return (
     <div
@@ -120,6 +123,18 @@ function ContactInfo() {
           <FiCalendar className="w-4 h-4" /> Schedule on Calendly
         </a>
       </div>
+
+      {/* Inquiry form CTA (opens the detailed inquiry form in a popup) */}
+      <div className="mt-4 rounded-2xl p-5 border border-white/10 flex flex-wrap items-center justify-between gap-4" style={{ background: 'rgba(255,255,255,0.03)' }}>
+        <div>
+          <div className="text-white/40 text-xs font-semibold uppercase tracking-wider mb-1">Have a Project in Mind?</div>
+          <p className="text-white text-sm font-medium">Fill in our inquiry form and get a tailored plan.</p>
+        </div>
+        <button onClick={() => setInquiryOpen(true)} className="btn-secondary px-5 py-2.5 text-sm">
+          <FiClipboard className="w-4 h-4" /> Open Inquiry Form
+        </button>
+      </div>
+      <InquiryFormModal open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </div>
   )
 }
@@ -130,6 +145,19 @@ function ContactForm() {
   const [error, setError] = useState('')
   const router = useRouter()
   const { ref, visible } = useScrollReveal()
+
+  // /contact?resource=<slug> comes from a paid resource's "Get It" button:
+  // pre-fill a purchase enquiry for that PDF.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('resource')
+    const res = slug && resources.find((r) => r.slug === slug && isPaidResource(r))
+    if (res) {
+      setForm((f) => ({
+        ...f,
+        message: f.message || `Hi, I'd like to buy the "${res.title}" (${res.format}, $${res.price}). Please send me the payment details.`,
+      }))
+    }
+  }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()

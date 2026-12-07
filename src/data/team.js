@@ -1,11 +1,42 @@
 // Team members shown on /about (components/TeamSection.jsx).
 //
 // To add a photo: put a square portrait (1080×1080, like the others) in public/Teams/
-// and set `photo: '/Teams/<File%20Name>.png'`. Without a photo the card shows initials.
+// and set `photo: '/Teams/<file-name>.png'`. Without a photo the card shows initials.
 // `trait` is the big orange word on the card; `specialty` the small caps line.
-
-// `slug` is the profile URL: /team/<slug>
+//
+// `slug` is the profile URL: /team/<slug>. Members with `hasPage: false` get a
+// card (photo, name, role) on /about but no profile page.
 export const team = [
+  {
+    slug: 'haider',
+    name: 'Haider',
+    role: 'Co-founder & Director',
+    trait: 'Founder',
+    specialty: 'Leadership & Vision',
+    initials: 'H',
+    photo: '/Teams/haider.png',
+    hasPage: false,
+  },
+  {
+    slug: 'joel-felix',
+    name: 'Joel Felix',
+    role: 'CEO',
+    trait: 'Leader',
+    specialty: 'Chief Executive',
+    initials: 'JF',
+    photo: '/Teams/joel-felix.png',
+    hasPage: false,
+  },
+  {
+    slug: 'kashan-butt',
+    name: 'Kashan Butt',
+    role: 'Managing Director',
+    trait: 'Strategic',
+    specialty: 'Operations & Growth',
+    initials: 'KB',
+    photo: '/Teams/kashan-butt.png',
+    hasPage: false,
+  },
   {
     slug: 'alex-hales',
     name: 'Alex Hales',
@@ -15,7 +46,7 @@ export const team = [
     bio: 'Alex shapes how our clients look, sound and stand out. From brand strategy to full visual identities, he makes sure every touchpoint tells one clear, memorable story.',
     skills: ['Brand Strategy', 'Visual Identity', 'Rebranding'],
     initials: 'AH',
-    photo: '/Teams/Alex%20Hales.png',
+    photo: '/Teams/alex-hales.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/alexsquadhales/' },
       { network: 'behance', url: 'https://www.behance.net/alexsquadhales' },
@@ -27,13 +58,13 @@ export const team = [
   {
     slug: 'jessica-jones',
     name: 'Jessica Jones',
-    role: 'Social Media Manager',
+    role: 'Marketing Manager',
     trait: 'Engaging',
     specialty: 'Growth Marketer',
     bio: 'Jessica runs social growth for our clients: planning content, managing communities and turning followers into real customers across every major platform.',
     skills: ['Social Strategy', 'Content Planning', 'Community Growth'],
     initials: 'JJ',
-    photo: '/Teams/Jessica%20Jones.png',
+    photo: '/Teams/jessica-jones.png',
     socials: [
       { network: 'facebook', url: 'https://www.facebook.com/jessrunsgrowth/' },
       { network: 'instagram', url: 'https://www.instagram.com/jessrunsgrowth' },
@@ -48,13 +79,13 @@ export const team = [
   {
     slug: 'keith-grant',
     name: 'Keith Grant',
-    role: 'UI/UX Designer - Web & Product Designer',
+    role: 'UI/UX Designer',
     trait: 'Visionary',
     specialty: 'Web & Product Design',
     bio: 'Keith designs websites and digital products that are simple to use and built to convert, taking every idea from first wireframe to polished interface.',
     skills: ['UI/UX Design', 'Web Design', 'Product Design'],
     initials: 'KG',
-    photo: '/Teams/Keith%20Grant.png',
+    photo: '/Teams/keith-grant.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/keithsquadgrant/' },
       { network: 'behance', url: 'https://www.behance.net/keithsquadgrant' },
@@ -70,7 +101,7 @@ export const team = [
     bio: 'Jaspher brings brands to life with bold, scroll-stopping graphics, from social posts and ad creatives to print, packaging and pitch decks.',
     skills: ['Graphic Design', 'Social Creatives', 'Print & Packaging'],
     initials: 'JJ',
-    photo: '/Teams/Jaspher%20James.png',
+    photo: '/Teams/jaspher-james.png',
     socials: [
       { network: 'instagram', url: 'https://www.instagram.com/jaspherjames' },
       { network: 'behance', url: 'https://www.behance.net/jaspherjames' },
@@ -82,13 +113,13 @@ export const team = [
   {
     slug: 'mansoor-ali',
     name: 'Mansoor Ali',
-    role: 'Product/Web Development Engineer',
+    role: 'Product Development Engineer',
     trait: 'Builder',
     specialty: 'Product & Web Engineering',
     bio: 'Mansoor turns designs and ideas into fast, reliable websites and web products, owning the build from architecture to launch.',
     skills: ['Web Development', 'Product Engineering', 'Performance'],
     initials: 'MA',
-    photo: '/mansoor.png',
+    photo: '/Teams/mansoor-ali.png',
     socials: [
       { network: 'linkedin', url: '' },
     ],
@@ -102,7 +133,7 @@ export const team = [
     bio: 'Taha builds the relationships that grow our business, helping new clients find the right services and making sure every partnership starts on the right foot.',
     skills: ['Business Development', 'Client Relations', 'Partnerships'],
     initials: 'TA',
-    photo: '/taha.jpeg',
+    photo: '/Teams/taha-ahmed.png',
     socials: [
       { network: 'behance', url: '' },
       { network: 'website', url: '' },
@@ -119,8 +150,53 @@ export const team = [
     bio: 'Saqlain makes our clients’ products faster and smarter, tuning performance and putting AI to work where it moves the numbers.',
     skills: ['Performance Optimization', 'AI Integration', 'Automation'],
     initials: 'SA',
+    photo: '/Teams/saqlain-abbas.png',
     socials: [],
+  },
+  {
+    slug: 'aaliyan-rafiq',
+    name: 'Aaliyan Rafiq',
+    role: 'Web & Product Designer',
+    trait: 'Inventive',
+    specialty: 'Web & Product Design',
+    initials: 'AR',
+    photo: '/Teams/aaliyan-rafiq.png',
+    hasPage: false,
+  },
+  {
+    slug: 'adeel-shaikh',
+    name: 'Adeel Shaikh',
+    role: 'Full Stack Developer',
+    trait: 'Versatile',
+    specialty: 'Full Stack Development',
+    initials: 'AS',
+    photo: '/Teams/adeel-shaikh.png',
+    hasPage: false,
+  },
+  {
+    slug: 'ali-rahmani',
+    name: 'Ali Rahmani',
+    role: 'Onboarding Specialist',
+    trait: 'Welcoming',
+    specialty: 'Client Onboarding',
+    initials: 'AR',
+    photo: '/Teams/ali-rahmani.png',
+    hasPage: false,
+  },
+  {
+    slug: 'tuba-ahmed',
+    name: 'Tuba Ahmed',
+    role: 'Marketing Associate',
+    trait: 'Curious',
+    specialty: 'Marketing',
+    initials: 'TA',
+    photo: '/Teams/tuba-ahmed.png',
+    hasPage: false,
   },
 ]
 
-export const getTeamMember = (slug) => team.find((m) => m.slug === slug)
+// Members that have a /team/<slug> profile page.
+export const hasProfile = (m) => m.hasPage !== false
+export const teamWithPages = team.filter(hasProfile)
+
+export const getTeamMember = (slug) => teamWithPages.find((m) => m.slug === slug)

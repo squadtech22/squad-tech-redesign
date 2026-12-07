@@ -5,10 +5,10 @@
 // writers from /write-for-us) get a portfolio page at /writers/:slug.
 //
 // `template` picks a writer-page layout ('spotlight' | 'editorial').
-import { team } from './team'
+import { teamWithPages } from './team'
 
 const teamAuthors = Object.fromEntries(
-  team.map((m) => [
+  teamWithPages.map((m) => [
     m.slug,
     {
       slug: m.slug,

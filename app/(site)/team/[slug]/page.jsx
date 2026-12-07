@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { team, getTeamMember } from '../../../../src/data/team'
+import { teamWithPages, getTeamMember } from '../../../../src/data/team'
 import TeamMemberPage from '../../../../src/pages/TeamMemberPage'
 
 const SITE_URL = 'https://squadtechsol.com'
@@ -7,7 +7,7 @@ const SITE_URL = 'https://squadtechsol.com'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return team.map((m) => ({ slug: m.slug }))
+  return teamWithPages.map((m) => ({ slug: m.slug }))
 }
 
 export async function generateMetadata({ params }) {

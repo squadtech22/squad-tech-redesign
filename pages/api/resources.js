@@ -2,6 +2,7 @@ import { Resend } from 'resend'
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
 import { resourceDeliveryEmail, resourceLeadNotification } from '../../server/templates/resourceEmail.js'
+import { PAID_RESOURCE_SLUGS } from '../../src/data/resources.js'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -873,6 +874,11 @@ export default async function handler(req, res) {
     const resource = RESOURCES[slug]
     if (!resource) {
       return res.status(400).json({ error: 'Unknown resource' })
+    }
+
+    // Paid PDFs are sold through the contact form, never emailed for free.
+    if (PAID_RESOURCE_SLUGS.includes(slug)) {
+      return res.status(403).json({ error: 'This is a paid resource. Please contact us to purchase it.' })
     }
 
     const proto = req.headers['x-forwarded-proto'] || 'https'

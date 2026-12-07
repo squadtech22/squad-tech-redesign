@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiArrowRight, FiArrowUpRight, FiArrowLeft, FiClock, FiCalendar, FiEdit3 } from 'react-icons/fi'
-import { team, getTeamMember } from '../data/team'
+import { teamWithPages, getTeamMember } from '../data/team'
 import { posts } from '../data/blog'
 import { SOCIAL_NETWORKS } from '../components/socialNetworks'
 import useScrollReveal from '../hooks/useScrollReveal'
@@ -17,7 +17,7 @@ export default function TeamMemberPage({ slug }) {
 
   const firstName = member.name.split(' ')[0]
   const articles = posts.filter((p) => p.author?.slug === member.slug)
-  const others = team.filter((m) => m.slug !== member.slug)
+  const others = teamWithPages.filter((m) => m.slug !== member.slug)
 
   return (
     <div>

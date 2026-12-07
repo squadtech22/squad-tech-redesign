@@ -12,6 +12,10 @@ const poppins = Poppins({
 
 const SITE_URL = 'https://squadtechsol.com'
 
+// Brevo Conversations chat widget ID (Brevo → Conversations → Settings → Install).
+// Set NEXT_PUBLIC_BREVO_CONVERSATIONS_ID to switch the site from Tawk.to to Brevo.
+const BREVO_CONVERSATIONS_ID = process.env.NEXT_PUBLIC_BREVO_CONVERSATIONS_ID
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -60,6 +64,11 @@ export const metadata = {
     },
   },
   icons: { icon: '/favicon.ico' },
+  // Google Search Console HTML-tag verification. Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  // to the content="..." value Search Console gives you (Settings → Ownership verification → HTML tag).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
   other: {
     'p:domain_verify': 'd8ddec08aec37ad75d9ff36608286077',
   },
@@ -133,6 +142,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <body className="font-sans" suppressHydrationWarning>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KKFQK7DB"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
@@ -144,14 +162,17 @@ export default function RootLayout({ children }) {
         {children}
         <Analytics />
 
-        {/* Google tag (gtag.js) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-1CR8BPPT0B" strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-1CR8BPPT0B');`}
+        {/* Google Tag Manager */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-KKFQK7DB');`}
         </Script>
+
+        {/* GA4 (G-1CR8BPPT0B) is loaded through the GTM container above —
+            don't add gtag.js here too, or page views get counted twice. */}
 
         {/* Meta Pixel */}
         <Script id="meta-pixel" strategy="afterInteractive">
@@ -179,20 +200,38 @@ export default function RootLayout({ children }) {
         {/* TrustBox */}
         <Script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="lazyOnload" />
 
-        {/* Tawk.to Chatbot */}
-        <Script id="tawk-chat" strategy="lazyOnload">
-          {`
-            var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-            (function(){
-              var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-              s1.async=true;
-              s1.src='/tawk_to.js';
-              s1.charset='UTF-8';
-              s1.setAttribute('crossorigin','*');
-              s0.parentNode.insertBefore(s1,s0);
-            })();
-          `}
-        </Script>
+        {/* Live chat: Brevo Conversations when its ID is set, otherwise Tawk.to.
+            Only one widget ever loads. */}
+        {BREVO_CONVERSATIONS_ID ? (
+          <Script id="brevo-chat" strategy="lazyOnload">
+            {`
+              (function(d, w, c) {
+                w.BrevoConversationsID = ${JSON.stringify(BREVO_CONVERSATIONS_ID)};
+                w[c] = w[c] || function() {
+                  (w[c].q = w[c].q || []).push(arguments);
+                };
+                var s = d.createElement('script');
+                s.async = true;
+                s.src = 'https://conversations-widget.brevo.com/brevo-conversations.js';
+                if (d.head) d.head.appendChild(s);
+              })(document, window, 'BrevoConversations');
+            `}
+          </Script>
+        ) : (
+          <Script id="tawk-chat" strategy="lazyOnload">
+            {`
+              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+              (function(){
+                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+                s1.async=true;
+                s1.src='/tawk_to.js';
+                s1.charset='UTF-8';
+                s1.setAttribute('crossorigin','*');
+                s0.parentNode.insertBefore(s1,s0);
+              })();
+            `}
+          </Script>
+        )}
       </body>
     </html>
   )

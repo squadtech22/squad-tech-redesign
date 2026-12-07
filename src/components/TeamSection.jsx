@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiPlus } from 'react-icons/fi'
-import { team } from '../data/team'
+import { team, hasProfile } from '../data/team'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 export default function TeamSection() {
@@ -68,7 +68,11 @@ function resetTilt(e) {
 
 function TeamCard({ member, index }) {
   const { ref, visible } = useScrollReveal()
+  const hasPage = hasProfile(member)
   const href = `/team/${member.slug}`
+  // Members without a profile page get the same card, just not clickable.
+  const Wrap = hasPage ? Link : 'div'
+  const linkProps = hasPage ? { href } : {}
 
   return (
     <article
@@ -77,10 +81,9 @@ function TeamCard({ member, index }) {
       style={{ transitionDelay: `${index * 90}ms` }}
     >
       {/* Portrait card (whole card opens the profile) */}
-      <Link
-        href={href}
-        aria-label={`View ${member.name}'s profile`}
-        data-cursor="View"
+      <Wrap
+        {...linkProps}
+        {...(hasPage && { 'aria-label': `View ${member.name}'s profile`, 'data-cursor': 'View' })}
         onPointerMove={handleTilt}
         onPointerLeave={resetTilt}
         className="relative block rounded-3xl overflow-hidden border border-white/[0.06] group-hover:border-[#f58e1e]/40 group-hover:shadow-[0_18px_50px_rgba(231,49,3,0.22)]"
@@ -119,23 +122,25 @@ function TeamCard({ member, index }) {
           )}
 
           {/* + : opens the profile page */}
-          <span
-            aria-hidden="true"
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl flex items-center justify-center bg-white text-black shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#e73103] group-hover:to-[#f58e1e]"
-          >
-            <FiPlus className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
-          </span>
+          {hasPage && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl flex items-center justify-center bg-white text-black shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#e73103] group-hover:to-[#f58e1e]"
+            >
+              <FiPlus className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
+            </span>
+          )}
         </div>
-      </Link>
+      </Wrap>
 
       {/* Name & role */}
-      <Link
-        href={href}
+      <Wrap
+        {...linkProps}
         className="flex-1 flex flex-col justify-center rounded-2xl px-5 py-5 text-center border border-white/[0.06] bg-white/[0.04] transition-colors duration-300 group-hover:border-[#f58e1e]/30"
       >
         <h3 className="text-white font-bold text-lg">{member.name}</h3>
         <p className="text-white/55 text-sm mt-0.5">{member.role}</p>
-      </Link>
+      </Wrap>
     </article>
   )
 }

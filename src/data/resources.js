@@ -99,6 +99,7 @@ export const resources = [
   },
   {
     slug: 'linkedin-b2b-outreach-playbook',
+    price: 5,
     title: 'LinkedIn B2B Outreach Playbook',
     subtitle: '5-Step Connection Framework',
     description: 'The exact LinkedIn outreach process our B2B clients use to book discovery calls without paid ads. Includes connection request templates, follow-up sequences, and conversation starters that get replies.',
@@ -139,6 +140,7 @@ export const resources = [
   },
   {
     slug: 'brand-voice-tone-workbook',
+    price: 1,
     title: 'Brand Voice & Tone Workbook',
     subtitle: 'Communication Style Guide',
     description: 'Define exactly how your brand speaks — across every platform, format, and audience. This workbook walks through voice attributes, tone modulation, vocabulary dos and don\'ts, and real copy examples.',
@@ -527,6 +529,7 @@ export const resources = [
   },
   {
     slug: '90-day-marketing-plan-template',
+    price: 5,
     title: '90-Day Marketing Plan Template',
     subtitle: 'Quarterly Growth Blueprint',
     description: 'Map out a full quarter of marketing activity in one structured document. Covers goals, channel strategy, content calendar, budget allocation, KPIs, and weekly review cadence — everything a founder or CMO needs.',
@@ -662,6 +665,7 @@ export const resources = [
   },
   {
     slug: 'website-copy-framework',
+    price: 1,
     title: 'Website Copy Framework',
     subtitle: 'Page-by-Page Templates',
     description: 'Fill-in-the-blank copy structures for every core page: home, services, about, pricing, and contact — built on the messaging patterns that convert.',
@@ -871,6 +875,7 @@ export const resources = [
   },
   {
     slug: 'ppc-negative-keyword-starter-list',
+    price: 1,
     title: 'PPC Negative Keyword Starter List',
     subtitle: '600+ Terms by Industry',
     description: 'Over 600 negative keywords grouped by intent and industry — the fastest way to stop wasting spend on searches that will never convert.',
@@ -1023,6 +1028,7 @@ export const resources = [
   },
   {
     slug: 'video-shot-list-template',
+    price: 1,
     title: 'Video Shot List & Call Sheet Template',
     subtitle: 'Pre-Production Pack',
     description: 'The shot list, call sheet, and equipment checklist we use on every shoot — so nothing is discovered missing on location.',
@@ -1156,6 +1162,7 @@ export const resources = [
   },
   {
     slug: 'pricing-strategy-workbook',
+    price: 1,
     title: 'Pricing & Packaging Workbook',
     subtitle: 'Value-Based Pricing',
     description: 'Move from cost-plus guessing to value-based pricing — willingness-to-pay research, tier construction, and a price-increase playbook.',
@@ -1345,3 +1352,9 @@ export const resources = [
     ],
   },
 ]
+
+// Paid resources (price in USD) aren't emailed for free: their buttons send the
+// visitor to /contact?resource=<slug>, which pre-fills a purchase enquiry.
+export const isPaidResource = (r) => Boolean(r?.price)
+export const resourceContactHref = (r) => `/contact?resource=${r.slug}`
+export const PAID_RESOURCE_SLUGS = resources.filter(isPaidResource).map((r) => r.slug)

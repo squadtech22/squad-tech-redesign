@@ -2,8 +2,8 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { FiArrowRight, FiDownload, FiCheck, FiSearch, FiX, FiCalendar } from 'react-icons/fi'
-import { resources } from '../data/resources'
+import { FiArrowRight, FiDownload, FiCheck, FiSearch, FiX, FiCalendar, FiShoppingBag } from 'react-icons/fi'
+import { resources, isPaidResource, resourceContactHref } from '../data/resources'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 const CATEGORIES = ['All', 'Web Development', 'Social Media', 'Branding', 'SEO & PPC', 'Media Production', 'Strategy', 'AI Prompts']
@@ -14,10 +14,10 @@ function normalizeFormat(fmt) {
 }
 
 const heroStats = [
-  { value: '28', label: 'Free Resources' },
+  { value: String(resources.filter((r) => !isPaidResource(r)).length), label: 'Free Resources' },
   { value: '40K+', label: 'Downloads' },
   { value: '8', label: 'Categories' },
-  { value: '$0', label: 'Cost' },
+  { value: '$1', label: 'Premium PDFs From' },
 ]
 
 const featuredSlugs = [
@@ -168,7 +168,7 @@ export default function ResourcesLandingPage() {
           </h1>
 
           <p className="text-white/60 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-            28 free frameworks, checklists, prompt packs, and playbooks — the same ones behind 200+ client engagements. Download any of them below, straight to your inbox.
+            {heroStats[0].value} free frameworks, checklists, prompt packs, and playbooks — the same ones behind 200+ client engagements. Download any of them below, straight to your inbox. Premium PDFs from $1.
           </p>
 
           {/* Stats row */}
@@ -518,9 +518,16 @@ function ResourceCard({ resource, index, requested, onRequest }) {
       <div className="p-6 border-b border-white/06" style={{ background: `rgba(${rgb},0.05)` }}>
         <div className="flex items-start justify-between gap-4 mb-4">
           <span className="text-3xl">{resource.icon}</span>
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ color: resource.accentColor, background: `rgba(${rgb},0.1)` }}>
-            {resource.category}
-          </span>
+          <div className="flex items-center gap-2">
+            {isPaidResource(resource) && (
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold text-white" style={{ background: 'linear-gradient(135deg, #e73103, #f58e1e)' }}>
+                ${resource.price}
+              </span>
+            )}
+            <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ color: resource.accentColor, background: `rgba(${rgb},0.1)` }}>
+              {resource.category}
+            </span>
+          </div>
         </div>
         <h3 className="text-white font-bold text-lg mb-1">{resource.title}</h3>
         <p className="text-white/40 text-xs font-medium">{resource.subtitle}</p>
@@ -542,7 +549,15 @@ function ResourceCard({ resource, index, requested, onRequest }) {
           <span>·</span>
           <span>{resource.downloadCount} downloads</span>
         </div>
-        {requested ? (
+        {isPaidResource(resource) ? (
+          <Link
+            href={resourceContactHref(resource)}
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold text-white border border-white/10 hover:border-white/20 transition-all duration-200"
+            style={{ background: `rgba(${rgb},0.08)`, color: resource.accentColor }}
+          >
+            <FiShoppingBag className="w-4 h-4" /> Get It for ${resource.price}
+          </Link>
+        ) : requested ? (
           <div className="flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold" style={{ background: 'rgba(34,197,94,0.1)', color: '#4ade80' }}>
             <FiCheck className="w-4 h-4" /> Sent to your inbox
           </div>
