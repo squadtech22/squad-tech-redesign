@@ -5,11 +5,10 @@ import Link from 'next/link'
 import { FiArrowRight, FiCheck, FiArrowUpRight, FiArrowDown } from 'react-icons/fi'
 import { serviceMenu, getCategory } from '../data/serviceMenu'
 import { services } from '../data/services'
+import { serviceLandings } from '../data/serviceLandings'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
 import PricingPlans from '../components/PricingPlans'
-import { ServicePortfolio, ServiceReviews, ServicePricing, ServiceFAQ, ServiceJumpNav } from '../components/ServiceProof'
-import SquadBuilder from '../components/SquadBuilder'
 
 const toRgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 
@@ -18,6 +17,7 @@ export default function ServiceCategoryPage({ slug }) {
   if (!category) return null
 
   const related = services.find((s) => s.slug === category.related)
+  const hasLanding = Boolean(serviceLandings[category.related])
   const others = serviceMenu.filter((c) => c.slug !== slug).slice(0, 3)
   const rgb = toRgb(category.accentColor)
   const Icon = category.icon
@@ -59,12 +59,12 @@ export default function ServiceCategoryPage({ slug }) {
                 >
                   Get Started Free <FiArrowRight className="w-4 h-4" />
                 </a>
-                <a
-                  href={slug === 'dedicated-team' ? '#build-your-squad' : '#pricing'}
+                <Link
+                  href={hasLanding ? `/lp/${category.related}` : `/start?service=${encodeURIComponent(category.title)}`}
                   className="btn-secondary px-6 py-3 text-sm"
                 >
-                  {slug === 'dedicated-team' ? 'Build Your Squad' : 'See Pricing'}
-                </a>
+                  {hasLanding ? 'View Packages & Pricing' : 'Discuss Your Project'}
+                </Link>
               </div>
             </div>
 
@@ -95,18 +95,8 @@ export default function ServiceCategoryPage({ slug }) {
         </div>
       </section>
 
-      <ServiceJumpNav
-        items={[
-          { label: 'Services', href: '#services' },
-          { label: 'Portfolio', href: '#portfolio' },
-          { label: 'Reviews', href: '#reviews' },
-          { label: slug === 'dedicated-team' ? 'Build Your Squad' : 'Pricing', href: slug === 'dedicated-team' ? '#build-your-squad' : '#pricing' },
-          { label: 'FAQs', href: '#faqs' },
-        ]}
-      />
-
       {/* Sub-services */}
-      <section id="services" className="py-20 scroll-mt-28">
+      <section className="py-20" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="w-full max-w-[78rem] mx-auto px-4">
           <div className="max-w-2xl mb-12">
             <p className="eyebrow mb-4">Our {category.title} Services</p>
@@ -122,21 +112,8 @@ export default function ServiceCategoryPage({ slug }) {
         </div>
       </section>
 
-      {/* Dedicated Team: build-your-squad cart (replaces the plain price list) */}
-      {slug === 'dedicated-team' && <SquadBuilder />}
-
-      {/* Portfolio → reviews → pricing: proof first, then price */}
-      <ServicePortfolio category={category} />
-      <ServiceReviews category={category} />
-
-      {/* Monthly / yearly plans (Marketing) or the service's packages */}
-      {slug === 'marketing' ? (
-        <div id="pricing" className="scroll-mt-24">
-          <PricingPlans className="border-t border-white/[0.06]" />
-        </div>
-      ) : slug !== 'dedicated-team' ? (
-        <ServicePricing category={category} />
-      ) : null}
+      {/* Monthly / yearly plans (Marketing only) */}
+      {slug === 'marketing' && <PricingPlans className="border-t border-white/[0.06]" />}
 
       {/* Process */}
       {related?.process?.length > 0 && (
@@ -166,8 +143,6 @@ export default function ServiceCategoryPage({ slug }) {
           </div>
         </section>
       )}
-
-      <ServiceFAQ category={category} />
 
       {/* Other categories */}
       <section className="py-20" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>

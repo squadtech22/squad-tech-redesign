@@ -8,17 +8,10 @@ import { services } from '../data/services'
 import { serviceLandings } from '../data/serviceLandings'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
-import { serviceMenu } from '../data/serviceMenu'
-import { ServicePortfolio, ServiceReviews, ServicePricing, ServiceFAQ } from '../components/ServiceProof'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
   const service = services.find((s) => s.slug === slug)
-  // Legacy services without their own category borrow Marketing's proof, but keep their own pricing
-  const marketing = serviceMenu.find((c) => c.slug === 'marketing')
-  const category =
-    serviceMenu.find((c) => c.related === slug) ||
-    (['social-media-marketing', 'media-production'].includes(slug) ? { ...marketing, related: slug } : null)
 
   if (!service) redirect('/services')
 
@@ -106,16 +99,6 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
-
-      {/* Portfolio, reviews, pricing & FAQs for the matching service category */}
-      {category && (
-        <>
-          <ServicePortfolio category={category} />
-          <ServiceReviews category={category} />
-          <ServicePricing category={category} />
-          <ServiceFAQ category={category} />
-        </>
-      )}
 
       {/* Other services */}
       <section className="py-20" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>

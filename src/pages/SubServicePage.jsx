@@ -8,7 +8,6 @@ import { getSubService } from '../data/subServices'
 import { services } from '../data/services'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
-import { ServicePortfolio, ServiceReviews } from '../components/ServiceProof'
 
 const toRgb = (hex) => (hex === '#e73103' ? '231,49,3' : '245,142,30')
 const divider = { borderTop: '1px solid rgba(255,255,255,0.06)' }
@@ -138,10 +137,6 @@ export default function SubServicePage({ categorySlug, id }) {
           </div>
         </div>
       </section>
-
-      {/* Proof: relevant work + client reviews, before pricing */}
-      <ServicePortfolio category={category} keywords={item.label.split(/[ &/]+/).filter((w) => w.length > 2)} limit={3} />
-      <ServiceReviews category={category} />
 
       {/* Ways to work with us */}
       <section className="py-20" style={divider}>

@@ -23,6 +23,7 @@ const navLinks = [
       { label: 'Team', href: '/team' },
     ],
   },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export default function Navbar() {
@@ -50,13 +51,8 @@ export default function Navbar() {
         setOpenDropdown(null)
       }
     }
-    const onKey = (e) => { if (e.key === 'Escape') setOpenDropdown(null) }
     document.addEventListener('mousedown', handler)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', handler)
-      document.removeEventListener('keydown', onKey)
-    }
+    return () => document.removeEventListener('mousedown', handler)
   }, [])
 
   const isActive = (link) => {
@@ -106,7 +102,7 @@ export default function Navbar() {
                 <li key={link.label} className={link.mega || link.groups ? 'static' : 'relative'}>
                   <button
                     onClick={() => setOpenDropdown(isOpen ? null : link.dropdown)}
-                    aria-expanded={isOpen}
+                    onMouseEnter={() => setOpenDropdown(link.dropdown)}
                     className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 flex items-center gap-1 ${
                       active ? 'text-white' : 'text-white/60 hover:text-white'
                     }`}
@@ -130,6 +126,7 @@ export default function Navbar() {
                     const CatIcon = cat.icon
                     return (
                     <div
+                      onMouseLeave={() => setOpenDropdown(null)}
                       className={`absolute top-full inset-x-4 mx-auto max-w-4xl origin-top rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 ease-out ${
                         isOpen ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' : 'opacity-0 -translate-y-3 scale-[0.98] pointer-events-none'
                       }`}
@@ -246,6 +243,7 @@ export default function Navbar() {
                   {/* Grouped mega menu (Resources) */}
                   {link.groups && (
                     <div
+                      onMouseLeave={() => setOpenDropdown(null)}
                       className={`absolute top-full inset-x-4 mx-auto max-w-5xl origin-top rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 ease-out ${
                         isOpen ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' : 'opacity-0 -translate-y-3 scale-[0.98] pointer-events-none'
                       }`}
@@ -301,8 +299,8 @@ export default function Navbar() {
                           </span>
                           5-star client reviews on Trustpilot &amp; Facebook
                         </Link>
-                        <Link href="/contact" onClick={() => setOpenDropdown(null)} className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#f58e1e] hover:gap-2.5 transition-all">
-                          Contact Us <FiArrowRight className="w-3.5 h-3.5" />
+                        <Link href="/start" onClick={() => setOpenDropdown(null)} className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#f58e1e] hover:gap-2.5 transition-all">
+                          Start a Project <FiArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>
@@ -311,6 +309,7 @@ export default function Navbar() {
                   {/* Dropdown panel */}
                   {!link.mega && !link.groups && (
                   <div
+                    onMouseLeave={() => setOpenDropdown(null)}
                     className={`absolute top-full left-0 mt-2 w-56 rounded-2xl border border-white/10 overflow-hidden transition-all duration-200 ${
                       isOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                     }`}
@@ -372,8 +371,8 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden md:block">
-          <Link href="/contact" data-magnetic className="btn-primary text-sm px-5 py-2.5">
-            Contact Us
+          <Link href="/start" data-magnetic className="btn-primary text-sm px-5 py-2.5">
+            Start a Project
           </Link>
         </div>
 
@@ -529,8 +528,8 @@ export default function Navbar() {
             )
           })}
           <div className="pt-2">
-            <Link href="/contact" className="btn-primary w-full py-3 text-sm flex justify-center">
-              Contact Us
+            <Link href="/start" className="btn-primary w-full py-3 text-sm flex justify-center">
+              Start a Project
             </Link>
           </div>
         </div>

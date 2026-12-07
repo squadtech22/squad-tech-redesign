@@ -2,8 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { FiSend, FiMapPin, FiPhone, FiMail, FiCalendar, FiArrowRight, FiFileText, FiMessageSquare } from 'react-icons/fi'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FiSend, FiMapPin, FiPhone, FiMail, FiCalendar, FiArrowRight } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import useScrollReveal from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
@@ -13,46 +12,6 @@ const info = [
   { icon: FiMapPin, label: 'Address', value: '971 US Highway Suite 202N, Branchburg, NJ 08876, United States', href: null },
   { icon: FiPhone, label: 'Phone', value: '+1 (850) 308-0763', href: 'tel:+18503080763' },
   { icon: FiMail, label: 'Email', value: 'inquiry@squadtechsol.com', href: 'mailto:inquiry@squadtechsol.com' },
-]
-
-const CALENDLY = 'https://calendly.com/squadtechsolution/inquiry'
-const WHATSAPP = 'https://wa.me/14029010977?text=' + encodeURIComponent("Hi Squad Tech, I'd like to talk about a project.")
-
-const openAssistant = () => window.dispatchEvent(new CustomEvent('squad:open-assistant'))
-const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-
-const channels = [
-  {
-    icon: FiFileText,
-    color: '#e73103',
-    title: 'Inquiry Form',
-    copy: 'Share your goals, scope and timeline in one place. We reply with a clear next step, not a generic auto-responder.',
-    action: { label: 'Fill the form', onClick: () => scrollToId('inquiry') },
-    tag: 'Reply within 24h',
-  },
-  {
-    icon: FiCalendar,
-    color: '#f58e1e',
-    title: 'Book a Free Call',
-    copy: 'Pick a 30-minute slot that suits you. No pitch, no pressure, just an honest conversation about your growth.',
-    action: { label: 'Pick a time', onClick: () => scrollToId('book') },
-    tag: 'Free consultation',
-  },
-  {
-    icon: FaWhatsapp,
-    color: '#25D366',
-    title: 'Chat on WhatsApp',
-    copy: 'Prefer a chat thread? Message us on WhatsApp and talk straight to the team.',
-    action: { label: 'Message on WhatsApp', href: WHATSAPP },
-  },
-  {
-    icon: FiMessageSquare,
-    color: '#a78bfa',
-    title: "Let's Talk",
-    copy: 'Ask our assistant about services, prices or past work. It points you to the right page or passes your inquiry to the team.',
-    action: { label: 'Start a chat', onClick: openAssistant },
-    tag: 'Instant answers',
-  },
 ]
 
 const faqs = [
@@ -81,35 +40,17 @@ export default function ContactPage() {
         eyebrow="Get in Touch"
         title="Let's Build Something"
         titleAccent="Great"
-        subtitle="Send an inquiry, book a free call, message us on WhatsApp, or chat with our assistant. Pick whatever is easiest. There's no commitment and no pitch."
+        subtitle="Book a free discovery call, send a message, or drop into our calendar directly. There's no commitment and no pitch — just a real conversation about your growth."
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
-      {/* Ways to reach us */}
-      <section className="pb-20">
-        <div className="w-full max-w-[78rem] mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-5">
-            {channels.map((c, i) => (
-              <ChannelCard key={c.title} channel={c} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Inquiry form */}
-      <section id="inquiry" className="py-20 scroll-mt-24" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      {/* Main contact section */}
+      <section className="pb-24">
         <div className="w-full max-w-[78rem] mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <ContactInfo />
             <ContactForm />
           </div>
-        </div>
-      </section>
-
-      {/* Calendly booking */}
-      <section id="book" className="py-20 scroll-mt-24" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="w-full max-w-[78rem] mx-auto px-4">
-          <CalendlyBlock />
         </div>
       </section>
 
@@ -124,101 +65,6 @@ export default function ContactPage() {
   )
 }
 
-function ChannelCard({ channel, index }) {
-  const { ref, visible } = useScrollReveal()
-  const { icon: Icon, color, title, copy, action, tag } = channel
-  const btnClass = 'btn-primary px-5 py-2.5 text-sm'
-
-  return (
-    <div
-      ref={ref}
-      className={`card p-7 flex flex-col transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-      style={{ transitionDelay: `${index * 70}ms` }}
-    >
-      <div className="flex items-start gap-4 flex-1">
-        <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: `${color}1f`, border: `1px solid ${color}33` }}
-        >
-          <Icon className="w-5 h-5" style={{ color }} />
-        </div>
-        <div>
-          <h3 className="text-white font-bold text-lg mb-1.5">{title}</h3>
-          <p className="text-white/50 text-sm leading-relaxed">{copy}</p>
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 mt-6 sm:pl-16">
-        {action.href ? (
-          <a href={action.href} target="_blank" rel="noopener noreferrer" className={btnClass}>
-            {action.label} <FiArrowRight className="w-4 h-4" />
-          </a>
-        ) : (
-          <button type="button" onClick={action.onClick} className={btnClass}>
-            {action.label} <FiArrowRight className="w-4 h-4" />
-          </button>
-        )}
-        {tag && (
-          <span
-            className="text-xs font-semibold px-3 py-1.5 rounded-full"
-            style={{ color, background: `${color}14`, border: `1px solid ${color}29` }}
-          >
-            {tag}
-          </span>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function CalendlyBlock() {
-  const { ref, visible } = useScrollReveal()
-  // Only load the iframe once the section has scrolled into view (visible is
-  // client-only and never flips back), so Calendly doesn't slow the first paint
-  const embedUrl = visible
-    ? `${CALENDLY}?${new URLSearchParams({
-        embed_domain: window.location.hostname,
-        embed_type: 'Inline',
-        hide_gdpr_banner: '1',
-        primary_color: 'e73103',
-      })}`
-    : null
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-    >
-      <div className="max-w-2xl mb-10">
-        <p className="eyebrow mb-4">Book a Free Call</p>
-        <h2 className="section-title mb-4">
-          Pick a time that <span className="brand-text">suits you</span>
-        </h2>
-        <p className="section-copy">
-          30 minutes with our team. Choose a slot below and the calendar invite lands in your inbox straight away.
-        </p>
-      </div>
-      <div className="rounded-2xl overflow-hidden border border-white/10 bg-white">
-        {embedUrl ? (
-          <iframe
-            src={embedUrl}
-            title="Book a free call with Squad Tech on Calendly"
-            className="w-full block"
-            style={{ height: 700, border: 0 }}
-          />
-        ) : (
-          <div className="h-[700px] flex items-center justify-center text-sm text-black/40">Loading calendar…</div>
-        )}
-      </div>
-      <p className="text-white/40 text-xs mt-4">
-        Calendar not loading?{' '}
-        <a href={CALENDLY} target="_blank" rel="noreferrer" className="text-white/70 underline underline-offset-2 hover:text-white">
-          Open it on Calendly
-        </a>
-      </p>
-    </div>
-  )
-}
-
 function ContactInfo() {
   const { ref, visible } = useScrollReveal()
 
@@ -227,16 +73,8 @@ function ContactInfo() {
       ref={ref}
       className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
-      <p className="eyebrow mb-4">Inquiry Form</p>
-      <h2 className="section-title mb-4">
-        Tell us what you <span className="brand-text">want built</span>
-      </h2>
-      <p className="section-copy mb-8">
-        A few lines is enough. We read every message and come back with a clear next step within one business day.
-      </p>
-
       {/* Info cards */}
-      <div className="space-y-4">
+      <div className="space-y-4 mb-8">
         {info.map((item, i) => (
           <div key={i} className="card flex items-start gap-4 p-5">
             <div
@@ -264,6 +102,24 @@ function ContactInfo() {
         ))}
       </div>
 
+      {/* Calendly CTA */}
+      <div
+        className="rounded-2xl p-7 border border-white/10"
+        style={{ background: 'linear-gradient(135deg, rgba(231,49,3,0.1), rgba(245,142,30,0.06))' }}
+      >
+        <h3 className="text-white font-bold text-lg mb-2">Book a Free Discovery Call</h3>
+        <p className="text-white/50 text-sm mb-5">
+          30 minutes with our team. No pitch, no pressure — just an honest conversation about growing your business.
+        </p>
+        <a
+          href="https://calendly.com/squadtechsolution/inquiry"
+          target="_blank"
+          rel="noreferrer"
+          className="btn-primary inline-flex px-5 py-2.5 text-sm"
+        >
+          <FiCalendar className="w-4 h-4" /> Schedule on Calendly
+        </a>
+      </div>
     </div>
   )
 }

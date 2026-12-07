@@ -1,18 +1,42 @@
 'use client'
 
 // Shared pieces for /reviews and /success-stories.
-import { memo, useState } from 'react'
+import { memo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiArrowRight, FiArrowUpRight, FiExternalLink } from 'react-icons/fi'
 import { REVIEW_PROFILES } from '../data/testimonials'
 import ReviewAvatar from './ReviewAvatar'
-import { Stars, SourceLogo } from './ReviewIcons'
-import { ReviewDialog } from './ReviewWall'
-import { clientForReview } from '../data/clients'
 import useScrollReveal from '../hooks/useScrollReveal'
 
-export { Stars, SourceLogo }
+export function Stars({ color = '#00B67A', count = 5, size = 15 }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${count} out of 5 stars`}>
+      {[...Array(5)].map((_, i) => (
+        <svg key={i} width={size} height={size} viewBox="0 0 24 24" fill={i < count ? color : 'rgba(255,255,255,0.15)'} xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
+export function SourceLogo({ source, size = 28 }) {
+  if (source === 'facebook') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" className="flex-shrink-0" aria-hidden="true">
+        <rect width="24" height="24" rx="6" fill="#1877F2" />
+        <path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2h2.6z" fill="#fff" />
+      </svg>
+    )
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className="flex-shrink-0" aria-hidden="true">
+      <rect width="24" height="24" rx="4" fill="#00B67A" />
+      <path d="M12 16.5l-4.5 2.7 1.2-5-4-3.5 5.2-.4L12 5.5l2.1 4.8 5.2.4-4 3.5 1.2 5z" fill="white" />
+    </svg>
+  )
+}
 
 // Trustpilot / Facebook profile badges
 export function ReviewProfiles() {
@@ -47,9 +71,7 @@ export function ReviewProfiles() {
 }
 
 export const ReviewCard = memo(function ReviewCard({ t }) {
-  const [open, setOpen] = useState(false)
   const profile = REVIEW_PROFILES[t.source]
-  const client = clientForReview(t.name)
   const subtitle = t.company !== t.name ? t.company : t.service
   return (
     <article className="group card p-0 w-full h-full flex flex-col overflow-hidden transition-all duration-300 hover:border-white/20 hover:-translate-y-1">
@@ -77,24 +99,18 @@ export const ReviewCard = memo(function ReviewCard({ t }) {
         {t.title && <p className="text-white font-semibold text-sm mb-2">{t.title}</p>}
         <p className="text-white/65 text-sm leading-relaxed flex-1">
           &ldquo;{t.quote}{t.partial ? ' …' : ''}&rdquo;
-          {(t.partial || t.fullQuote) && (
-            <button type="button" onClick={() => setOpen(true)} className="block mt-2 text-xs font-semibold hover:underline" style={{ color: profile.color }}>
+          {t.partial && (
+            <a href={t.url} target="_blank" rel="noopener noreferrer" className="block mt-2 text-xs font-semibold hover:underline" style={{ color: profile.color }}>
               Read the full review →
-            </button>
+            </a>
           )}
         </p>
-        <div className="mt-5 pt-4 flex items-center justify-between gap-3" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="mt-5 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: 'rgba(231,49,3,0.1)', color: '#f58e1e' }}>
             {t.service}
           </span>
-          {client && !client.pending && (
-            <Link href={`/clients/${client.slug}`} className="inline-flex items-center gap-1 text-xs font-semibold text-white/60 hover:text-white transition-colors">
-              See the work <FiArrowRight className="w-3 h-3" />
-            </Link>
-          )}
         </div>
       </div>
-      {open && <ReviewDialog t={t} onClose={() => setOpen(false)} />}
     </article>
   )
 })
@@ -131,7 +147,7 @@ export function SuccessStory({ story }) {
             <Stars color={profile.color} count={r.rating} size={14} />
             {r.title && <span className="text-white text-sm font-semibold">{r.title}</span>}
           </div>
-          <blockquote className="text-white/75 text-sm leading-relaxed">&ldquo;{r.fullQuote || r.quote}{r.partial && !r.fullQuote ? ' …' : ''}&rdquo;</blockquote>
+          <blockquote className="text-white/75 text-sm leading-relaxed">&ldquo;{r.quote}{r.partial ? ' …' : ''}&rdquo;</blockquote>
           <figcaption className="flex items-center justify-between gap-3 mt-4 text-xs">
             <span className="flex items-center gap-2.5 text-white/50">
               <ReviewAvatar t={r} size={28} />

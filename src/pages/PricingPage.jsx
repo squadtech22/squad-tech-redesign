@@ -121,8 +121,8 @@ export default function PricingPage() {
             <a href="https://calendly.com/squadtechsolution/inquiry" target="_blank" rel="noreferrer" className="btn-primary px-8 py-3">
               Book Free Call <FiArrowRight className="w-4 h-4" />
             </a>
-            <Link href="/contact" className="btn-secondary px-8 py-3">
-              Contact Us
+            <Link href="/start" className="btn-secondary px-8 py-3">
+              Start a Project
             </Link>
           </div>
         </div>

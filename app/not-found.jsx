@@ -1,5 +1,6 @@
 import Navbar from '../src/components/Navbar'
 import Footer from '../src/components/Footer'
+import WhatsAppWidget from '../src/components/WhatsAppWidget'
 import NotFoundPage from '../src/pages/NotFoundPage'
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function NotFound() {
         <NotFoundPage />
       </main>
       <Footer />
+      <WhatsAppWidget />
     </div>
   )
 }
